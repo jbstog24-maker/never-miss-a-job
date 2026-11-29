@@ -124,6 +124,11 @@ body[data-mode="adults"] .kids-only{display:none!important}
 /* Mobile horizontal-shift guard (2026-11-25): nothing may widen the page past the screen */
 html,body{overflow-x:clip}
 img,video,svg{max-width:100%}
+
+/* Sample video message player (added 2026-11-29) */
+.sample-video{margin:26px auto 0;max-width:720px}
+.sample-video video{width:100%;display:block;border-radius:16px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.sample-video figcaption{margin-top:10px;text-align:center;font-size:.95rem;color:var(--ink)}
 @media(max-width:820px){.site-header .wrap>span{display:none}}
 </style>
 <!-- Google tag (gtag.js) -->
@@ -155,6 +160,10 @@ gtag('config', 'G-Y4YW8589B1');
 <article class="card char-card"><img class="char-img" src="reindeer-gang.jpg" alt="The Reindeer Gang laughing around the stable phone" loading="lazy"/><h3>The Reindeer Gang</h3><p>Dasher, Blitzen, Comet, Cupid, and the whole stable crew on one call, talking over each other, goofy and excited, and just a little salty that Rudolph gets all the attention. Expect beautiful chaos.</p><button class="btn pick-char" type="button" data-character="The Reindeer Gang">Pick the Gang</button><button class="btn hear-btn" type="button" data-audio="intro-gang.mp3">🔊 Hear the Gang</button></article>
 
 </div>
+<div class="eyebrow" style="margin-top:34px">Sample video message</div>
+<h2>See a sample video message</h2>
+<p class="lead-dark">Add a video to any call and the character records a personal video message for your child, talking right to them by name. Here is a real sample, made for Emma, so you can see exactly how it looks and sounds.</p>
+<figure class="sample-video"><video controls preload="none" poster="reindeer-gang.jpg" src="santa-gang-video-sample.mp4"></video><figcaption>Sample: the Reindeer Gang video message, with captions</figcaption></figure>
 </div></section>
 
 <section class="kids-only white"><div class="wrap">
