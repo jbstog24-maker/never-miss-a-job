@@ -104,6 +104,8 @@ body[data-mode="kids"] .adults-only{display:none!important}
 body[data-mode="adults"] .kids-only{display:none!important}
 /* Mode bar moved below the hero and made prominent (owner, 2026-11-29) */
 .mode-bar{background:#0b2e1a;border-top:3px solid #d4af37;border-bottom:3px solid #d4af37;position:sticky;top:0;z-index:1001;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+/* Grown-ups mode: the bar moves into the flow below the adults title block and is never pinned to the top (owner, 2026-11-29) */
+body[data-mode="adults"] .mode-bar{position:static}
 .mode-bar-in{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding-top:18px;padding-bottom:18px}
 .mode-label{color:#f7ead9;font-weight:800;font-size:1.3rem}
 .mode-toggle{display:inline-flex;background:#fdf6ec;border:2px solid #d4af37;border-radius:999px;padding:5px;gap:5px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -555,6 +557,17 @@ gtag('config', 'G-Y4YW8589B1');
 <script>
 (function(){
   var btns = document.querySelectorAll('.mode-btn');
+  var bar = document.querySelector('.mode-bar');
+  var hero = document.querySelector('section.hero');
+  var adultsGrid = document.querySelector('section.adults-only .grid');
+  function placeBar(mode){
+    if(!bar) return;
+    if(mode === 'adults'){
+      if(adultsGrid && adultsGrid.parentNode) adultsGrid.parentNode.insertBefore(bar, adultsGrid);
+    } else if(hero && hero.parentNode){
+      hero.parentNode.insertBefore(bar, hero.nextSibling);
+    }
+  }
   function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
   function syncForm(mode){
     var adult = mode === 'adults';
@@ -599,6 +612,7 @@ gtag('config', 'G-Y4YW8589B1');
   }
   function setMode(mode){
     document.body.setAttribute('data-mode', mode);
+    placeBar(mode);
     syncForm(mode);
     btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-mode') === mode); });
     var fed = document.querySelector('input[name="character"][value="Fed-Up Santa"]');
@@ -611,7 +625,9 @@ gtag('config', 'G-Y4YW8589B1');
     }
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-set-mode')); }); });
-  syncForm(document.body.getAttribute('data-mode') || 'kids');
+  var initialMode = document.body.getAttribute('data-mode') || 'kids';
+  placeBar(initialMode);
+  syncForm(initialMode);
 })();
 </script>
 
