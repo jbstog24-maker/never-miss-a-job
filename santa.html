@@ -42,6 +42,14 @@ section{padding:56px 0}.white{background:var(--paper)}
 .char-card .char-img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;display:block;box-shadow:0 4px 14px rgba(90,40,20,.18)}
 .char-card h3{margin:12px 0 8px}
 .char-card .btn{margin-top:16px;min-height:46px;padding:10px 20px;font-size:.95rem}
+@media(max-width:759px){
+.grid.four{grid-template-columns:repeat(2,1fr);gap:10px}
+.char-card{padding:12px 10px}
+.char-card .char-img{aspect-ratio:1/1;border-radius:10px}
+.char-card h3{margin:8px 0 4px;font-size:.95rem}
+.char-card p{font-size:.76rem;line-height:1.35}
+.char-card .btn{margin-top:8px;min-height:38px;padding:7px 8px;font-size:.78rem;width:100%}
+}
 .num{display:grid;place-items:center;width:46px;height:46px;background:var(--red);color:white;border-radius:50%;font-weight:800}
 .form-card{background:var(--paper);padding:24px;border-radius:24px;border:2px solid var(--gold);box-shadow:0 20px 50px #21301f14;max-width:860px;margin:auto}
 form fieldset{border:0;padding:0;margin:0 0 10px}form legend{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding:22px 0 2px}
