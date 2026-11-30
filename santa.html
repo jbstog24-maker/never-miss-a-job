@@ -160,6 +160,14 @@ img,video,svg{max-width:100%}
 .offer-action{max-width:none;width:100%}
 }
 .trust-line{text-align:center;font-weight:700;font-size:.92rem;color:var(--pine);margin:14px 0 0}
+.share-panel{display:none;margin-top:18px;border:2px solid var(--gold);border-radius:var(--radius);padding:18px;background:#fffdf4;text-align:center}
+.share-panel.show{display:block}
+.share-panel h3{margin:0 0 6px;font-size:1.15rem;color:var(--ink)}
+.share-panel p{margin:0 0 12px;color:var(--muted)}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.share-actions a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:10px;background:var(--pine);color:#fff;text-decoration:none;font-weight:700}
+.share-row{margin-top:16px;text-align:center}
+.share-row p{margin:0 0 10px;font-weight:700;color:var(--pine)}
 .sticky-book{display:none}
 @media(max-width:759px){
 .sticky-book{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1002;background:var(--deep);color:#fdf8ec;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.35);border-top:2px solid var(--gold);font-weight:700}
@@ -437,12 +445,36 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <p class="hint" id="weekly-hint">For the weekly surprise calls package, this is the date of the first call. The calls then come at this same time every week until Christmas Eve.</p>
 </fieldset>
 
+<fieldset>
+<legend>One more optional thing</legend>
+<label for="who-sent">Who sent you? (optional)</label>
+<input id="who-sent" name="who_sent_you" type="text" placeholder="A friend's name or email, if someone sent you our way"/>
+<p class="hint">If a friend books and names you, your video add-on is free on your next booking.</p>
+</fieldset>
+
 <label class="choice"><input type="checkbox" id="consent" required/><span><strong id="consent-title">I am this child's parent or guardian</strong><span id="consent-text">I will be with my child for the call. I understand the call is recorded and the recording will be emailed to me.</span></span></label>
 
 <button class="btn" id="santa-submit" type="submit">Book it, $5 total, go to payment 🎁</button>
 <p class="trust-line">🔒 Secure payment through Stripe. If we cannot reach you, we retry up to 3 times and reschedule free. The recording is emailed to you, the buyer.</p>
 <p class="fineprint" id="santa-fineprint">After this form you will land on our secure Stripe payment page to finish. Your booking is confirmed once payment is complete. If we cannot reach you at call time, we will try up to 3 times, then email you to reschedule free. Calls are answered by a friendly AI character voice from the North Pole hotline, powered by Ringception AI.</p>
+<div class="share-panel" id="share-panel" aria-live="polite">
+<h3>You are in. Now tell another parent.</h3>
+<p>Know a kid who would lose their mind if Santa called? Pass it on:</p>
+<div class="share-actions">
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html&quote=Santa%20is%20making%20personal%20live%20calls%20to%20kids%20this%20Christmas%2C%20he%20already%20knows%20their%20name%2C%20and%20you%20pick%20the%20day%20and%20time.%20We%20just%20booked%20ours%3A%20" target="_blank" rel="noopener">Share on Facebook</a>
+<a href="https://wa.me/?text=Santa%20is%20making%20personal%20live%20calls%20to%20kids%20this%20Christmas%2C%20he%20already%20knows%20their%20name%2C%20and%20you%20pick%20the%20day%20and%20time.%20We%20just%20booked%20ours%3A%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a href="sms:?&body=Santa%20is%20making%20personal%20live%20calls%20to%20kids%20this%20Christmas%2C%20he%20already%20knows%20their%20name%2C%20and%20you%20pick%20the%20day%20and%20time.%20We%20just%20booked%20ours%3A%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share by text message</a>
+</div>
+</div>
 </form>
+<div class="share-row">
+<p>Not booking yet? Tell a parent who should:</p>
+<div class="share-actions">
+<a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html&quote=Santa%20is%20making%20personal%20live%20calls%20to%20kids%20this%20Christmas%2C%20he%20already%20knows%20their%20name%2C%20and%20you%20pick%20the%20day%20and%20time.%20We%20just%20booked%20ours%3A%20" target="_blank" rel="noopener">Share on Facebook</a>
+<a href="https://wa.me/?text=Santa%20is%20making%20personal%20live%20calls%20to%20kids%20this%20Christmas%2C%20he%20already%20knows%20their%20name%2C%20and%20you%20pick%20the%20day%20and%20time.%20We%20just%20booked%20ours%3A%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html" target="_blank" rel="noopener">Share on WhatsApp</a>
+<a href="sms:?&body=Santa%20is%20making%20personal%20live%20calls%20to%20kids%20this%20Christmas%2C%20he%20already%20knows%20their%20name%2C%20and%20you%20pick%20the%20day%20and%20time.%20We%20just%20booked%20ours%3A%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share by text message</a>
+</div>
+</div>
 </div>
 
 </div></section>
@@ -588,6 +620,13 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',syncNext);});
   document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',function(){syncGroupUI();});});
   document.getElementById('santa-form').addEventListener('submit',syncNext);
+  /* Share panel: a bonus revealed on submit. It never calls
+     preventDefault and is wrapped in try/catch, so the form still
+     submits to FormSubmit and redirects to the Stripe link exactly
+     as before even if anything here fails. */
+  document.getElementById('santa-form').addEventListener('submit',function(){
+    try{var sp=document.getElementById('share-panel');if(sp){sp.classList.add('show');}}catch(e){}
+  });
   syncGroupUI();
   var PKG_TIMES=[];
   for(var ph=7;ph<=22;ph++){['00','30'].forEach(function(pm){if(ph===22&&pm==='30')return;var hr=((ph+11)%12)+1;var ap=ph<12?'AM':'PM';PKG_TIMES.push(hr+':'+pm+' '+ap);});}
