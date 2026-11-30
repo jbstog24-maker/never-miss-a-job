@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#07271a" name="theme-color"/>
-<meta content="Book a live call from Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman for your child. You pick the time, they call your phone, and the recording is emailed to you after. $5 per call, or a surprise character calling once a week until Christmas Eve for $12." name="description"/>
+<meta content="Book a live call from Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman for your child. You pick the time, they call your phone, and the recording is emailed to you after. $5 per call, or weekly surprise calls until Christmas Eve for $12." name="description"/>
 <title>Santa Hotline | A Live Call From the North Pole | Ringception AI</title><link href="favicon.png" rel="icon" type="image/png"/><link href="https://www.ringceptionai.com/santa.html" rel="canonical"/><meta content="website" property="og:type"/><meta content="Ringception AI" property="og:site_name"/><meta content="Santa Hotline | A Live Call From the North Pole" property="og:title"/><meta content="Book a live call from Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman for your child. $5 per call, recording emailed to you after." property="og:description"/><meta content="https://www.ringceptionai.com/santa.html" property="og:url"/><meta content="https://www.ringceptionai.com/santa-hero.jpg" property="og:image"/><meta content="2112" property="og:image:width"/><meta content="1168" property="og:image:height"/><meta content="summary_large_image" name="twitter:card"/>
 <style>.brand-logo-img{height:56px;width:56px;border-radius:13px;display:block;flex:none}@media(max-width:759px){.brand-logo-img{height:46px;width:46px}}.footer-brand{display:inline-flex;align-items:center;gap:9px}.footer-brand img{height:30px;width:30px;border-radius:8px;display:block}
 :root{--pine:#0e3b26;--deep:#07271a;--cream:#fdf8ec;--paper:#ffffff;--red:#c1272d;--red-dark:#9c1f24;--gold:#e8a33d;--gold-soft:#ffd166;--ink:#21301f;--muted:#5f6b58;--line:#eee0bd;--radius:22px}
@@ -134,6 +134,23 @@ img,video,svg{max-width:100%}
 .sample-video video{width:100%;display:block;border-radius:16px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .sample-video figcaption{margin-top:10px;text-align:center;font-size:.95rem;color:var(--ink)}
 @media(max-width:820px){.site-header .wrap>span{display:none}}
+/* Conversion quick wins (2026-11-29): hero CTA, offer strip, sticky book bar, trust line */
+.hero-cta{margin:24px 0 0}
+.hero-cta-sub{margin:10px 0 0;color:#fdf8ec;font-size:.95rem}
+.offer-strip{background:var(--gold-soft);color:#3a2c07;border-bottom:2px solid var(--gold)}
+.offer-strip-in{padding:12px 0}
+.offer-main{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:1.05rem}
+.countdown{display:inline-flex;background:var(--deep);color:#fdf8ec;border-radius:10px;padding:6px 14px;font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums;letter-spacing:.02em;box-shadow:0 4px 12px rgba(7,39,26,.3)}
+.offer-sub{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;justify-content:space-between;margin-top:8px;font-size:.98rem}
+.offer-deadline{font-weight:800}
+.trust-line{text-align:center;font-weight:700;font-size:.92rem;color:var(--pine);margin:14px 0 0}
+.sticky-book{display:none}
+@media(max-width:759px){
+.sticky-book{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1002;background:var(--deep);color:#fdf8ec;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.35);border-top:2px solid var(--gold);font-weight:700}
+.sticky-book.hide{display:none}
+.sticky-book .btn{min-height:46px;padding:10px 22px;flex:none}
+footer{padding-bottom:104px}
+}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4YW8589B1"></script>
@@ -188,10 +205,12 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 </script>
 </head>
 <body data-mode="kids">
-<header class="site-header"><div class="wrap"><a aria-label="Ringception AI home" class="brand" href="index.html"><img alt="Ringception AI" class="brand-logo-img" height="56" src="logo.png" width="56"/><span>Ringception <span>AI</span></span></a><nav aria-label="Main navigation"><a class="nav-lang" href="es/index.html">Español</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><span class="nav-more"><button class="nav-more-btn" type="button" aria-haspopup="true">More <span aria-hidden="true">▾</span></button><span class="nav-drop"><a href="blog.html">Blog</a><a class="nav-portal" href="https://portal.ringceptionai.com">Portal</a><a class="nav-login" href="https://portal.ringceptionai.com">Log in</a></span></span></nav><span style="font-size:.9rem;color:#fdf8ec">Questions? Call the demo line: <a href="tel:+12147853805" style="color:#ffd166;font-weight:600">(214) 785-3805</a></span><a class="nav-signup" href="signup.html">Sign up</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a class="mobile-menu-signup" href="signup.html">Get started</a><a class="mobile-menu-portal" href="https://portal.ringceptionai.com">Portal</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="blog.html">Blog</a><a href="https://portal.ringceptionai.com">Log in</a></nav></div></header>
+<header class="site-header"><div class="wrap"><a aria-label="Ringception AI home" class="brand" href="index.html"><img alt="Ringception AI" class="brand-logo-img" height="56" src="logo.png" width="56"/><span>Ringception <span>AI</span></span></a><nav aria-label="Main navigation"><a class="nav-lang" href="es/index.html">Español</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><span class="nav-more"><button class="nav-more-btn" type="button" aria-haspopup="true">More <span aria-hidden="true">▾</span></button><span class="nav-drop"><a href="blog.html">Blog</a><a class="nav-portal" href="https://portal.ringceptionai.com">Portal</a><a class="nav-login" href="https://portal.ringceptionai.com">Log in</a></span></span></nav><span style="font-size:.9rem;color:#fdf8ec">Questions? Call the demo line: <a href="tel:+12147853805" style="color:#ffd166;font-weight:600">(214) 785-3805</a></span><a class="nav-signup" href="#book">Book a call</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a class="mobile-menu-signup" href="#book">Book a Santa call</a><a class="mobile-menu-portal" href="https://portal.ringceptionai.com">Portal</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="blog.html">Blog</a><a href="https://portal.ringceptionai.com">Log in</a></nav></div></header>
 
 <main>
-<section class="kids-only hero"><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap"><div class="lights" id="lights" aria-hidden="true"></div><div class="eyebrow light">🎄 The Santa Hotline 🎄</div><h1>A live call from the North Pole, just for your child.</h1><p class="lead">Pick Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman. Tell us your child's name and what they are wishing for. At the time you choose, the phone rings, and they have a real, live conversation. Your child can ask questions and tell stories, and the character answers right back, in real time. After the call, we email you the recording to keep forever.</p><div class="char-strip"><span class="char-chip"><span class="char-emoji" aria-hidden="true">🎅</span>Santa Claus</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🧝</span>Jingle the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🍬</span>Pip the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🦌</span>Rudolph</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">⛄</span>Frosty the Snowman</span></div><p class="escape">One call is $5. Or get the Christmas Eve package: a surprise character calls once a week until Christmas Eve for $12, one payment, no subscription. Every call is up to 3 minutes of pure Christmas magic. <a href="#book">Book a call ↓</a></p><img class="hero-art" src="santa-hero.gif" alt="Santa Claus on the phone at the North Pole workshop, with Rudolph, Jingle the Elf, Pip the Elf, and Frosty the Snowman gathered around" width="640" height="360"/></div></section>
+<section class="kids-only hero"><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap"><div class="lights" id="lights" aria-hidden="true"></div><div class="eyebrow light">🎄 The Santa Hotline 🎄</div><h1>A live call from the North Pole, just for your child.</h1><p class="lead">Pick Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman. Tell us your child's name and what they are wishing for. At the time you choose, the phone rings, and they have a real, live conversation. Your child can ask questions and tell stories, and the character answers right back, in real time. After the call, we email you the recording to keep forever.</p><p class="hero-cta"><a class="btn" href="#book">Book a Santa call, $5</a></p><p class="hero-cta-sub">Takes about 2 minutes. Recording emailed to you.</p><div class="char-strip"><span class="char-chip"><span class="char-emoji" aria-hidden="true">🎅</span>Santa Claus</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🧝</span>Jingle the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🍬</span>Pip the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🦌</span>Rudolph</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">⛄</span>Frosty the Snowman</span></div><p class="escape">One call is $5. Or get the weekly surprise calls until Christmas Eve for $12: a surprise character calls once a week, one payment, no subscription. Every call is up to 3 minutes of pure Christmas magic. <a href="#book">Book a call ↓</a></p><img class="hero-art" src="santa-hero.jpg" alt="Santa Claus on the phone at the North Pole workshop, with Rudolph, Jingle the Elf, Pip the Elf, and Frosty the Snowman gathered around" width="2112" height="1168"/></div></section>
+
+<div class="offer-strip"><div class="wrap offer-strip-in"><div class="offer-main"><span id="promo-line"><strong>Book by Dec 7 and the personal video add-on is free, a $7 value.</strong></span><span class="countdown" id="promo-countdown"></span></div><div class="offer-sub"><span><strong>Live Santa calls, $5.</strong> Pick a character, pick a time, and the phone rings.</span><span class="offer-deadline" id="offer-deadline">Booking closes Dec 24. Christmas Eve slots go first.</span></div></div></div>
 
 <div class="mode-bar"><div class="wrap mode-bar-in"><span class="mode-label">Who is the call for?</span><span class="mode-toggle"><button type="button" class="mode-btn active" data-set-mode="kids">🎄 For Kids</button><button type="button" class="mode-btn" data-set-mode="adults">🍸 For Grown-Ups · 18+</button></span><span class="share-wrap"><button type="button" class="share-btn" id="share-btn" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu">↗ Share</button><span class="share-menu" id="share-menu" role="menu" hidden><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on Facebook</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline&url=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on X</a><a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on WhatsApp</a><a role="menuitem" href="mailto:?subject=Santa%20Hotline%20from%20Ringception%20AI&body=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline%3A%0A%0Ahttps%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share by email</a><button type="button" id="copy-share-link" role="menuitem">Copy link</button><span class="share-status" id="share-status" aria-live="polite"></span></span></span></div></div>
 
@@ -250,15 +269,15 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <fieldset>
 <legend>1. Who should call?</legend>
-<label class="choice selected kids-only"><input type="radio" name="character" value="Santa Claus" checked/><img class="char-thumb" src="santa-scene.jpg" alt="" loading="lazy"/><span><strong>Santa Claus</strong><span>The big man himself. Warm, jolly, and he knows who has been good this year.</span></span></label>
-<label class="choice kids-only"><input type="radio" name="character" value="Jingle the Elf"/><img class="char-thumb" src="jingle-scene.jpg" alt="" loading="lazy"/><span><strong>Jingle the Elf</strong><span>Santa's cheeriest helper, reporting live from the toy workshop.</span></span></label>
-<label class="choice kids-only"><input type="radio" name="character" value="Pip the Junior Helper Elf"/><img class="char-thumb" src="pip-scene.jpg" alt="" loading="lazy"/><span><strong>Pip the Elf</strong><span>Santa's littlest helper, sweet and giggly, on a secret call from the candy cane machine.</span></span></label>
-<label class="choice kids-only"><input type="radio" name="character" value="Rudolph"/><img class="char-thumb" src="rudolph-scene.jpg" alt="" loading="lazy"/><span><strong>Rudolph</strong><span>The red-nosed reindeer, with stories from the sleigh team.</span></span></label>
-<label class="choice kids-only"><input type="radio" name="character" value="Frosty the Snowman"/><img class="char-thumb" src="frosty-scene.jpg" alt="" loading="lazy"/><span><strong>Frosty the Snowman</strong><span>The snowman who came to life in a magic hat. Jolly, playful, and full of winter fun.</span></span></label>
-<label class="choice kids-only"><input type="radio" name="character" value="The Reindeer Gang"/><img class="char-thumb" src="reindeer-gang.jpg" alt="" loading="lazy"/><span><strong>The Reindeer Gang</strong><span>The whole stable crew at once: Dasher, Blitzen, Comet, and Cupid talking over each other, goofy and excited, and just a little salty that Rudolph gets all the attention.</span></span></label>
-<label class="choice adults-only"><input type="radio" name="character" value="Fed-Up Santa"/><img class="char-thumb" src="fedup-scene.jpg" alt="" loading="lazy"/><span><strong>Fed-Up Santa (adults only, 18+)</strong><span>For grown-ups, not kids. Sarcastic, overworked, underpaid, and ready to roast the adult you book him for.</span></span></label>
-<label class="choice adults-only"><input type="radio" name="character" value="The Grinch"/><img class="char-thumb" src="grinch-scene.jpg" alt="" loading="lazy"/><span><strong>The Grinch</strong><span>The original Christmas grump, calling from Mount Crumpit. Rude and offensive about the whole holiday, sly, theatrical, strictly for the grown-ups, and softens by the end despite himself.</span></span></label>
-<label class="choice adults-only"><input type="radio" name="character" value="Drunk Santa"/><img class="char-thumb" src="drunksanta-scene.jpg" alt="" loading="lazy"/><span><strong>Drunk Santa (adults only, 18+)</strong><span>Santa after an eggnog bender: hiccups, a slight slur, total overconfidence, and a hardcore sarcastic roast of the adult you book him for.</span></span></label>
+<label class="choice selected kids-only"><input type="radio" name="character" value="Santa Claus" checked/><img class="char-thumb" src="santa-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Santa Claus</strong><span>The big man himself. Warm, jolly, and he knows who has been good this year.</span></span></label>
+<label class="choice kids-only"><input type="radio" name="character" value="Jingle the Elf"/><img class="char-thumb" src="jingle-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Jingle the Elf</strong><span>Santa's cheeriest helper, reporting live from the toy workshop.</span></span></label>
+<label class="choice kids-only"><input type="radio" name="character" value="Pip the Junior Helper Elf"/><img class="char-thumb" src="pip-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Pip the Elf</strong><span>Santa's littlest helper, sweet and giggly, on a secret call from the candy cane machine.</span></span></label>
+<label class="choice kids-only"><input type="radio" name="character" value="Rudolph"/><img class="char-thumb" src="rudolph-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Rudolph</strong><span>The red-nosed reindeer, with stories from the sleigh team.</span></span></label>
+<label class="choice kids-only"><input type="radio" name="character" value="Frosty the Snowman"/><img class="char-thumb" src="frosty-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Frosty the Snowman</strong><span>The snowman who came to life in a magic hat. Jolly, playful, and full of winter fun.</span></span></label>
+<label class="choice kids-only"><input type="radio" name="character" value="The Reindeer Gang"/><img class="char-thumb" src="reindeer-gang-thumb.jpg" alt="" loading="lazy"/><span><strong>The Reindeer Gang</strong><span>The whole stable crew at once: Dasher, Blitzen, Comet, and Cupid talking over each other, goofy and excited, and just a little salty that Rudolph gets all the attention.</span></span></label>
+<label class="choice adults-only"><input type="radio" name="character" value="Fed-Up Santa"/><img class="char-thumb" src="fedup-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Fed-Up Santa (adults only, 18+)</strong><span>For grown-ups, not kids. Sarcastic, overworked, underpaid, and ready to roast the adult you book him for.</span></span></label>
+<label class="choice adults-only"><input type="radio" name="character" value="The Grinch"/><img class="char-thumb" src="grinch-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>The Grinch</strong><span>The original Christmas grump, calling from Mount Crumpit. Rude and offensive about the whole holiday, sly, theatrical, strictly for the grown-ups, and softens by the end despite himself.</span></span></label>
+<label class="choice adults-only"><input type="radio" name="character" value="Drunk Santa"/><img class="char-thumb" src="drunksanta-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Drunk Santa (adults only, 18+)</strong><span>Santa after an eggnog bender: hiccups, a slight slur, total overconfidence, and a hardcore sarcastic roast of the adult you book him for.</span></span></label>
 </fieldset>
 
 <fieldset id="call-from-fields" style="display:none">
@@ -303,13 +322,13 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <fieldset id="pkg-schedule" style="display:none">
 <legend>Schedule your package calls</legend>
-<p class="hint">Your Christmas Eve package includes up to 4 calls between now and Christmas Eve. Pick a date and time for each call below, and a surprise character will call at each one. Leave a row blank to skip that call. The dates start out one week apart from the date in the schedule step below, but you can change any of them. If you leave every row blank, we will call once a week at the date and time in the schedule step below.</p>
+<p class="hint">Your weekly surprise calls package includes up to 4 calls between now and Christmas Eve. Pick a date and time for each call below, and a surprise character will call at each one. Leave a row blank to skip that call. The dates start out one week apart from the date in the schedule step below, but you can change any of them. If you leave every row blank, we will call once a week at the date and time in the schedule step below.</p>
 <div id="pkg-rows"></div>
 </fieldset>
 
 <fieldset id="video-fieldset">
 <legend>3. Add a personalized video? (optional)</legend>
-<label class="choice"><input type="checkbox" id="video-addon" name="video_addon" value="Personalized video - add $7"/><span><strong>Personalized video message: add $7</strong><span>The character you picked above records a video talking right to your child by name, with their Christmas wishes and proud moment woven in. It arrives in your email to keep, save, and share with family.</span></span></label>
+<label class="choice"><input type="checkbox" id="video-addon" name="video_addon" value="Personalized video - add $7"/><span><strong>Personalized video message: add $7</strong><span>The character you picked above records a video talking right to your child by name, with their Christmas wishes and proud moment woven in. It arrives in your email to keep, save, and share with family. <strong id="video-free-note">Free when you book by Dec 7.</strong></span></span></label>
 </fieldset>
 
 <fieldset>
@@ -330,8 +349,8 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <input id="c-name" name="child_name" type="text" required/>
 <div id="recipient-age-wrap"><label for="c-age">Child's age (optional)</label>
 <input id="c-age" name="child_age" type="number" min="1" max="14"/></div>
-<label for="c-wish" id="wishes-label">What do they want for Christmas?</label>
-<textarea id="c-wish" name="christmas_wishes" placeholder="A bike, a puppy coloring book, a telescope..." required></textarea>
+<label for="c-wish" id="wishes-label">What do they want for Christmas? (optional)</label>
+<textarea id="c-wish" name="christmas_wishes" placeholder="Optional, but it makes the call: a bike, a puppy coloring book, a telescope..."></textarea>
 <label for="c-proud" id="proud-label">One thing they did well this year, or a fun detail</label>
 <textarea id="c-proud" name="proud_moment" placeholder="Learned to ride without training wheels, helps her little brother, loves dinosaurs, has a dog named Biscuit..."></textarea>
 <p class="hint" id="recipient-hint">This is the magic part. The character will mention it like they have been watching all year.</p>
@@ -394,13 +413,14 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <option value="America/Anchorage">Alaska</option>
 <option value="Pacific/Honolulu">Hawaii</option>
 </select>
-<p class="hint" id="weekly-hint">For the weekly surprise package, this is the date of the first call. The calls then come at this same time every week until Christmas Eve.</p>
+<p class="hint" id="weekly-hint">For the weekly surprise calls package, this is the date of the first call. The calls then come at this same time every week until Christmas Eve.</p>
 </fieldset>
 
 <label class="choice"><input type="checkbox" id="consent" required/><span><strong id="consent-title">I am this child's parent or guardian</strong><span id="consent-text">I will be with my child for the call. I understand the call is recorded and the recording will be emailed to me.</span></span></label>
 
-<button class="btn" id="santa-submit" type="submit">Book it and go to payment 🎁</button>
-<p class="fineprint" id="santa-fineprint">After this form you will land on our secure Stripe payment page to finish. Your booking is confirmed once payment is complete. If we cannot reach you at call time, we will try once more, then email you to reschedule. Calls are answered by a friendly AI character voice from the North Pole hotline, powered by Ringception AI.</p>
+<button class="btn" id="santa-submit" type="submit">Book it, $5 total, go to payment 🎁</button>
+<p class="trust-line">🔒 Secure payment through Stripe. If we cannot reach you, we retry up to 3 times and reschedule free. The recording is emailed to you, the buyer.</p>
+<p class="fineprint" id="santa-fineprint">After this form you will land on our secure Stripe payment page to finish. Your booking is confirmed once payment is complete. If we cannot reach you at call time, we will try up to 3 times, then email you to reschedule free. Calls are answered by a friendly AI character voice from the North Pole hotline, powered by Ringception AI.</p>
 </form>
 </div>
 
@@ -440,6 +460,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     singleVideo:{0:'https://buy.stripe.com/9B68wPfdQ1kMcwU6Jq6c00E',1:'https://buy.stripe.com/eVqcN5ghU0gIfJ6ffW6c00Q',2:'https://buy.stripe.com/9B6dR9d5I9RifJ68Ry6c00R',3:'https://buy.stripe.com/8x2fZh7Lo1kM54s0l26c00S',4:'https://buy.stripe.com/3cIbJ12r42oQ68w4Bi6c00T',5:'https://buy.stripe.com/14A5kD8PsbZq7cA0l26c00U'},
     surpriseVideo:{0:'https://buy.stripe.com/00weVdfdQ6F6cwU7Nu6c00F',1:'https://buy.stripe.com/5kQaEXaXA4wY0Oc6Jq6c00V',2:'https://buy.stripe.com/fZufZh2r44wY0Occ3K6c00W',3:'https://buy.stripe.com/9B6fZh6HkgfGdAY1p66c00X',4:'https://buy.stripe.com/eVq00j7Lo3sUcwU9VC6c00Y',5:'https://buy.stripe.com/aFa6oHd5IaVm0Oc0l26c00Z'}
   };
+  var FREE_VIDEO_UNTIL=new Date('2026-12-07T23:59:59-06:00').getTime();
   var EXTRA_MAX=5,EXTRA_PRICE=2.50;
   function pkgValue(){var p=document.querySelector('input[name="package"]:checked');return p?p.value:'';}
   function extraPhoneInput(i){return document.getElementById('extra-phone-'+i);}
@@ -455,11 +476,19 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     var pkg=pkgValue();
     var email=document.getElementById('p-email').value.trim();
     var va=document.getElementById('video-addon');var video=va?va.checked:false;
+    /* Free video window: through Dec 7, 2026, 11:59 PM CT, a chosen video
+       add-on is free, so the buyer goes to the matching non-video Stripe
+       link and the total does not add the $7. The form still submits the
+       video_addon field exactly as chosen, so the worker sees the pick. */
+    var videoPaid=video&&(Date.now()>FREE_VIDEO_UNTIL);
     var url;
-    if(pkg.indexOf('surprise')!==-1){url=(video?LINKS.surpriseVideo:LINKS.surprise)[activeExtraCount()];}
-    else{url=(video?LINKS.singleVideo:LINKS.single)[activeExtraCount()];}
+    if(pkg.indexOf('surprise')!==-1){url=(videoPaid?LINKS.surpriseVideo:LINKS.surprise)[activeExtraCount()];}
+    else{url=(videoPaid?LINKS.singleVideo:LINKS.single)[activeExtraCount()];}
     if(email){url+='?prefilled_email='+encodeURIComponent(email);}
     document.getElementById('fs-next').value=url;
+    var total=(pkg.indexOf('surprise')!==-1?12:5)+(videoPaid?7:0)+activeExtraCount()*EXTRA_PRICE;
+    var submitBtn=document.getElementById('santa-submit');
+    if(submitBtn){submitBtn.textContent='Book it, '+(total%1===0?'$'+total:'$'+total.toFixed(2))+' total, go to payment 🎁';}
   }
   function setExtraLine(i,on){
     var line=document.getElementById('extra-line-'+i);
@@ -579,6 +608,71 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   var today=new Date();var max=new Date('2026-12-24T12:00:00');
   function iso(d){return d.toISOString().slice(0,10);}
   dateInput.min=iso(today);dateInput.max=iso(max);dateInput.value=iso(today);
+  /* Schedule defaults (2026-11-29): preselect the visitor time zone with
+     Intl, block past times when the chosen date is today in that zone, and
+     roll the default date to tomorrow when no slots remain today. */
+  var timeSel=document.getElementById('call-time');
+  var tzSel=document.getElementById('tz');
+  try{
+    var detectedZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if(tzSel&&detectedZone){
+      for(var zi=0;zi<tzSel.options.length;zi++){
+        if(tzSel.options[zi].value===detectedZone){tzSel.selectedIndex=zi;break;}
+      }
+    }
+  }catch(e){}
+  function tzParts(tz,fields){
+    try{
+      var opts={timeZone:tz};for(var k in fields)opts[k]=fields[k];
+      var parts=new Intl.DateTimeFormat('en-US',opts).formatToParts(new Date());
+      var out={};
+      parts.forEach(function(p){out[p.type]=p.value;});
+      return out;
+    }catch(e){return null;}
+  }
+  function todayInTz(tz){
+    var p=tzParts(tz,{year:'numeric',month:'2-digit',day:'2-digit'});
+    if(!p)return iso(new Date());
+    return p.year+'-'+p.month+'-'+p.day;
+  }
+  function nowMinutesInTz(tz){
+    var p=tzParts(tz,{hour:'2-digit',minute:'2-digit',hour12:false});
+    if(!p){var n=new Date();return n.getHours()*60+n.getMinutes();}
+    return (parseInt(p.hour,10)%24)*60+parseInt(p.minute,10);
+  }
+  function timeToMinutes(t){
+    var m=/^(\d+):(\d+) (AM|PM)$/.exec(t);if(!m)return -1;
+    var h=parseInt(m[1],10)%12;if(m[3]==='PM')h+=12;
+    return h*60+parseInt(m[2],10);
+  }
+  function syncSchedule(){
+    if(!timeSel)return;
+    var tz=tzSel?tzSel.value:'America/Chicago';
+    var todayStr=todayInTz(tz);
+    dateInput.min=todayStr;
+    if(dateInput.value<todayStr)dateInput.value=todayStr;
+    var isToday=dateInput.value===todayStr;
+    var nowMin=nowMinutesInTz(tz);
+    var firstOk=null;
+    for(var i=0;i<timeSel.options.length;i++){
+      var o=timeSel.options[i];
+      var past=isToday&&timeToMinutes(o.value)<=nowMin;
+      o.disabled=past;
+      if(!past&&firstOk===null)firstOk=o.value;
+    }
+    if(isToday&&timeSel.selectedIndex>=0&&timeSel.options[timeSel.selectedIndex].disabled){
+      if(firstOk){timeSel.value=firstOk;}
+      else{
+        var dp=todayStr.split('-');
+        var next=new Date(Date.UTC(parseInt(dp[0],10),parseInt(dp[1],10)-1,parseInt(dp[2],10)+1));
+        dateInput.value=iso(next);
+        for(var j=0;j<timeSel.options.length;j++)timeSel.options[j].disabled=false;
+      }
+    }
+  }
+  dateInput.addEventListener('change',syncSchedule);
+  if(tzSel)tzSel.addEventListener('change',syncSchedule);
+  syncSchedule();
 })();
 </script>
 
@@ -626,9 +720,9 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     if(ageWrap) ageWrap.style.display = adult ? 'none' : '';
     var ageInput = document.getElementById('c-age');
     if(ageInput) ageInput.disabled = adult;
-    setText('wishes-label', adult ? 'What should the character know about them?' : 'What do they want for Christmas?');
+    setText('wishes-label', adult ? 'What should the character know about them? (optional)' : 'What do they want for Christmas? (optional)');
     var wish = document.getElementById('c-wish');
-    if(wish) wish.placeholder = adult ? 'A promotion, a fantasy football disaster, an embarrassing story, a long-running joke...' : 'A bike, a puppy coloring book, a telescope...';
+    if(wish) wish.placeholder = adult ? 'Optional, but it makes the roast: a promotion, a fantasy football disaster, an embarrassing story, a long-running joke...' : 'Optional, but it makes the call: a bike, a puppy coloring book, a telescope...';
     setText('recipient-hint', adult ? "This becomes the character's material for the call." : 'This is the magic part. The character will mention it like they have been watching all year.');
     setText('consent-title', adult ? 'I confirm the person receiving this call is an adult' : "I am this child's parent or guardian");
     setText('consent-text', adult ? 'They are 18 or older. I understand the call is recorded and the recording will be emailed to me, the buyer.' : 'I will be with my child for the call. I understand the call is recorded and the recording will be emailed to me.');
@@ -698,6 +792,59 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pageUrl).then(done).catch(function(){status.textContent=pageUrl;});}
     else{status.textContent=pageUrl;}
   });}
+})();
+</script>
+
+<div class="sticky-book hide" id="sticky-book"><span>Live Santa calls, $5</span><a class="btn" href="#book">Book a call</a></div>
+<script>
+(function(){
+  var bar=document.getElementById('sticky-book');
+  var target=document.getElementById('book');
+  if(!bar)return;
+  bar.classList.remove('hide');
+  if(!target||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){bar.classList.toggle('hide',en.isIntersecting);});
+  },{threshold:0.05});
+  io.observe(target);
+})();
+</script>
+<script>
+/* Promo countdown (2026-11-29): one timer, two targets. Through Dec 7,
+   2026, 11:59 PM CT it counts down the free video window. After that it
+   rolls over and counts down to the Dec 24, 2026, 11:59 PM CT booking
+   close, paired with the plain booking-closes line, and the free video
+   note in the form goes away. After Dec 24 the timer hides itself. */
+(function(){
+  var line=document.getElementById('promo-line');
+  var cd=document.getElementById('promo-countdown');
+  var dl=document.getElementById('offer-deadline');
+  var vn=document.getElementById('video-free-note');
+  if(!cd)return;
+  var PROMO_END=new Date('2026-12-07T23:59:59-06:00').getTime();
+  var SEASON_END=new Date('2026-12-24T23:59:59-06:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function render(){
+    var now=Date.now();
+    var target;
+    if(now<=PROMO_END){
+      target=PROMO_END;
+    }else{
+      if(line)line.innerHTML='<strong>Booking closes Dec 24. Christmas Eve slots go first.</strong>';
+      if(dl)dl.style.display='none';
+      if(vn)vn.style.display='none';
+      if(now>SEASON_END){cd.style.display='none';return;}
+      target=SEASON_END;
+    }
+    var diff=Math.max(0,target-now);
+    var d=Math.floor(diff/86400000);
+    var h=Math.floor(diff%86400000/3600000);
+    var m=Math.floor(diff%3600000/60000);
+    var s=Math.floor(diff%60000/1000);
+    cd.textContent=d+'d '+pad(h)+'h '+pad(m)+'m '+pad(s)+'s left';
+  }
+  render();
+  setInterval(render,1000);
 })();
 </script>
 </body>
