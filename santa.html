@@ -349,7 +349,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <fieldset id="letter-fieldset">
 <legend>Add a letter from Santa? (optional)</legend>
-<label class="choice"><input type="checkbox" id="letter-addon" name="letter_addon" value="Letter from Santa - add $5"/><span><strong>Add a personal letter from Santa, $5</strong><span>A personal letter from Santa, emailed as a keepsake PDF the next morning. Available until Dec 14.</span></span></label>
+<label class="choice"><input type="checkbox" id="letter-addon" name="letter_addon" value="Letter from Santa - add $5"/><span><strong>Add a personal letter from Santa, $5</strong><span>A personal letter from Santa, emailed as a keepsake PDF the next morning.</span></span></label>
 </fieldset>
 
 <fieldset>
@@ -486,7 +486,6 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     surpriseVideoLetter:{0:'https://buy.stripe.com/fZucN5d5I9Ri9kI6Jq6c014',1:'https://buy.stripe.com/6oU4gz8Psd3udAY9VC6c01k',2:'https://buy.stripe.com/cNi14n6Hk9RieF2gk06c01l',3:'https://buy.stripe.com/7sY4gzghU6F640o2ta6c01m',4:'https://buy.stripe.com/dRm00jaXAfbC68w6Jq6c01n',5:'https://buy.stripe.com/cNi5kDaXA4wY7cAffW6c01o'}
   };
   var FREE_VIDEO_UNTIL=new Date('2026-12-07T23:59:59-06:00').getTime();
-  var LETTER_UNTIL=new Date('2026-12-14T23:59:59-06:00').getTime();
   var EXTRA_MAX=5,EXTRA_PRICE=2.50;
   function pkgValue(){var p=document.querySelector('input[name="package"]:checked');return p?p.value:'';}
   function extraPhoneInput(i){return document.getElementById('extra-phone-'+i);}
@@ -507,12 +506,13 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
        link and the total does not add the $7. The form still submits the
        video_addon field exactly as chosen, so the worker sees the pick. */
     var videoPaid=video&&(Date.now()>FREE_VIDEO_UNTIL);
-    /* Letter add-on window: through Dec 14, 2026, 11:59 PM CT, a chosen
-       letter add-on routes to the matching _letter Stripe link and the
-       total adds $5. After Dec 14 the option is hidden and never charged.
-       The form still submits the letter_addon field exactly as chosen. */
+    /* Letter add-on: a chosen letter add-on routes to the matching
+       _letter Stripe link and the total adds $5. The letter is a PDF
+       emailed the next morning, so it is sold all season with no
+       deadline. The form still submits the letter_addon field exactly
+       as chosen. */
     var la=document.getElementById('letter-addon');
-    var letterPaid=!!(la&&la.checked)&&(Date.now()<=LETTER_UNTIL);
+    var letterPaid=!!(la&&la.checked);
     var url;
     if(pkg.indexOf('surprise')!==-1){url=(videoPaid?(letterPaid?LINKS.surpriseVideoLetter:LINKS.surpriseVideo):(letterPaid?LINKS.surpriseLetter:LINKS.surprise))[activeExtraCount()];}
     else{url=(videoPaid?(letterPaid?LINKS.singleVideoLetter:LINKS.singleVideo):(letterPaid?LINKS.singleLetter:LINKS.single))[activeExtraCount()];}
@@ -856,16 +856,6 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   if(!cd)return;
   var PROMO_END=new Date('2026-12-07T23:59:59-06:00').getTime();
   var SEASON_END=new Date('2026-12-24T23:59:59-06:00').getTime();
-  /* Letter add-on is sold only through Dec 14, 2026, 11:59 PM CT. After
-     that the whole letter option hides and the box is unchecked, so the
-     default no-letter behavior applies. */
-  var LETTER_END=new Date('2026-12-14T23:59:59-06:00').getTime();
-  if(Date.now()>LETTER_END){
-    var lf=document.getElementById('letter-fieldset');
-    var laBox=document.getElementById('letter-addon');
-    if(laBox)laBox.checked=false;
-    if(lf)lf.style.display='none';
-  }
   function pad(n){return (n<10?'0':'')+n;}
   function render(){
     var now=Date.now();
