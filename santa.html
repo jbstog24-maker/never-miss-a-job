@@ -349,7 +349,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <fieldset id="letter-fieldset">
 <legend>Add a letter from Santa? (optional)</legend>
-<label class="choice"><input type="checkbox" id="letter-addon" name="letter_addon" value="Letter from Santa - add $5"/><span><strong>Add a personal letter from Santa, $5</strong><span>A personal letter from Santa, emailed as a keepsake PDF the next morning.</span></span></label>
+<label class="choice"><input type="checkbox" id="letter-addon" name="letter_addon" value="Letter from Santa - add $5"/><span><strong>Add a personal letter from Santa, $5</strong><span>A personal letter from Santa, emailed as a keepsake PDF within the hour.</span></span></label>
 </fieldset>
 
 <fieldset>
@@ -508,7 +508,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     var videoPaid=video&&(Date.now()>FREE_VIDEO_UNTIL);
     /* Letter add-on: a chosen letter add-on routes to the matching
        _letter Stripe link and the total adds $5. The letter is a PDF
-       emailed the next morning, so it is sold all season with no
+       emailed within the hour, so it is sold all season with no
        deadline. The form still submits the letter_addon field exactly
        as chosen. */
     var la=document.getElementById('letter-addon');
