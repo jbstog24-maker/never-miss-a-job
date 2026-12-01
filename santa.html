@@ -274,7 +274,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <input type="hidden" name="_subject" value="Santa Hotline FREE SAMPLE"/>
 <input type="hidden" name="_template" value="table"/>
 <input type="hidden" name="_captcha" value="false"/>
-<input type="hidden" name="_next" value="https://ringceptionai.com/santa.html#free-sample"/>
+<input type="hidden" name="_next" value="https://ringceptionai.com/santa.html?sample=sent#free-sample"/>
 <input type="hidden" name="request_type" value="free_sample"/>
 <label>Your phone number
 <input type="tel" name="sample_phone" required autocomplete="tel" placeholder="(555) 123-4567"/>
@@ -992,12 +992,30 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   var form=document.getElementById('sample-form');
   if(!form) return;
   function digits(v){return (v||'').replace(/\D/g,'');}
+  function loadUsed(){
+    try{ return JSON.parse(localStorage.getItem('santaSampleNumbers')||'[]'); }catch(e){ return []; }
+  }
+  function saveUsed(u){
+    try{ localStorage.setItem('santaSampleNumbers',JSON.stringify(u)); }catch(e){}
+  }
+  var ok=document.getElementById('sample-ok');
+  var already=document.getElementById('sample-already');
+  // FormSubmit returns the visitor to santa.html?sample=sent#free-sample
+  // after a sample request posts. Show the success message and record the
+  // number left pending at submit time in the one-per-number guard.
+  if(new URLSearchParams(window.location.search).get('sample')==='sent'){
+    var pending='';
+    try{ pending=localStorage.getItem('santaSamplePending')||''; }catch(e){}
+    if(pending){
+      var usedNow=loadUsed();
+      if(usedNow.indexOf(pending)<0){ usedNow.push(pending); saveUsed(usedNow); }
+      try{ localStorage.removeItem('santaSamplePending'); }catch(e){}
+    }
+    if(ok){ ok.classList.add('show'); ok.scrollIntoView({block:'center'}); }
+  }
   form.addEventListener('submit',function(ev){
     var phone=digits(form.querySelector('[name="sample_phone"]').value);
-    var used=[];
-    try{ used=JSON.parse(localStorage.getItem('santaSampleNumbers')||'[]'); }catch(e){}
-    var ok=document.getElementById('sample-ok');
-    var already=document.getElementById('sample-already');
+    var used=loadUsed();
     ok.classList.remove('show'); already.classList.remove('show');
     if(phone && used.indexOf(phone)>=0){
       ev.preventDefault();
@@ -1005,22 +1023,9 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
       already.scrollIntoView({block:'center'});
       return;
     }
-    ev.preventDefault();
-    var data={};
-    new FormData(form).forEach(function(v,k){ data[k]=v; });
-    fetch('https://formsubmit.co/ajax/info@ringceptionai.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(data)
-    }).then(function(r){
-      if(!r.ok) throw new Error('send failed');
-      if(phone){ used.push(phone); try{ localStorage.setItem('santaSampleNumbers',JSON.stringify(used)); }catch(e){} }
-      form.reset();
-      ok.classList.add('show');
-      ok.scrollIntoView({block:'center'});
-    }).catch(function(){
-      form.submit();
-    });
+    // Not blocked: stash the number as pending and let the form post the
+    // classic way to FormSubmit, the same proven path as the booking form.
+    if(phone){ try{ localStorage.setItem('santaSamplePending',phone); }catch(e){} }
   });
 })();
 </script>
