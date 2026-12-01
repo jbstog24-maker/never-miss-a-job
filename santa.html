@@ -54,6 +54,24 @@ section{padding:56px 0}.white{background:var(--paper)}
 .price-strip .wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center}
 .price-strip p{margin:0;font-weight:800;font-size:1.08rem}
 .price-strip .btn{background:#fff;color:var(--red);min-height:44px;padding:10px 22px;margin:0}
+/* Free sample call (owner, 2026-12-01): high-visibility section under the price strip */
+.sample-zone{background:linear-gradient(150deg,#7a1f1f,#c1272d 60%,#9c1f24);padding:30px 0}
+.sample-card{background:#fff;border:4px solid var(--gold);border-radius:var(--radius);padding:26px 26px 22px;box-shadow:0 18px 40px #00000055;max-width:760px;margin:0 auto}
+.sample-badge{display:inline-block;background:var(--gold);color:var(--deep);font-weight:900;letter-spacing:1px;font-size:.8rem;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.sample-card h2{margin:0 0 10px;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--pine)}
+.sample-card p{color:var(--ink);font-size:1.05rem;line-height:1.55;margin:0 0 14px}
+.sample-form{display:grid;gap:12px}
+.sample-form label{font-weight:700;color:var(--ink);display:grid;gap:6px}
+.sample-form input[type="tel"],.sample-form input[type="email"],.sample-form select{min-height:48px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-size:1rem;width:100%;box-sizing:border-box}
+.sample-consent{flex-direction:row;display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.95rem}
+.sample-consent input{margin-top:4px;width:20px;height:20px;flex:none}
+.sample-btn{background:var(--red);color:#fff;font-size:1.2rem;font-weight:900;min-height:58px;border:none;border-radius:999px;cursor:pointer;width:100%;box-shadow:0 8px 20px #c1272d55}
+.sample-btn:hover{background:var(--red-dark)}
+.sample-fine{font-size:.88rem;color:var(--muted);margin:0}
+.sample-msg{display:none;border-radius:12px;padding:14px 16px;font-weight:700;margin-top:4px}
+.sample-msg.show{display:block}
+.sample-msg.ok{background:#e7f6ec;color:#14532d;border:2px solid #2e7d4f}
+.sample-msg.already{background:#fdf3d8;color:#7a5410;border:2px solid var(--gold)}
 .num{display:grid;place-items:center;width:46px;height:46px;background:var(--red);color:white;border-radius:50%;font-weight:800}
 .form-card{background:var(--paper);padding:24px;border-radius:24px;border:2px solid var(--gold);box-shadow:0 20px 50px #21301f14;max-width:860px;margin:auto}
 form fieldset{border:0;padding:0;margin:0 0 10px}form legend{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding:22px 0 2px}
@@ -247,6 +265,40 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <section class="kids-only hero"><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap"><div class="lights" id="lights" aria-hidden="true"></div><div class="eyebrow light">🎄 The Santa Hotline 🎄</div><h1>A live call from the North Pole, just for your child.</h1><p class="lead">Pick Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman. Tell us your child's name and what they are wishing for. At the time you choose, the phone rings, and they have a real, live conversation. Your child can ask questions and tell stories, and the character answers right back, in real time. After the call, we email you the recording to keep forever.</p><p class="hero-cta"><a class="btn" href="#book">Book a Santa call, $5</a></p><p class="hero-cta-sub">Takes about 2 minutes. Recording emailed to you.</p><div class="char-strip"><span class="char-chip"><span class="char-emoji" aria-hidden="true">🎅</span>Santa Claus</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🧝</span>Jingle the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🍬</span>Pip the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🦌</span>Rudolph</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">⛄</span>Frosty the Snowman</span></div><p class="escape">One call is $5. Or get Weekly surprise calls until Christmas Eve for $12: a surprise character calls once a week, one payment, no subscription. Every call is up to 3 minutes of pure Christmas magic. <a href="#book">Book a call ↓</a></p><img class="hero-art" src="santa-hero.jpg" alt="Santa Claus on the phone at the North Pole workshop, with Rudolph, Jingle the Elf, Pip the Elf, and Frosty the Snowman gathered around" width="2112" height="1168"/></div></section>
 
 <div class="price-strip"><div class="wrap"><p>A live call from Santa, just $5</p><a class="btn" href="#book">Book a call</a></div></div>
+
+<section class="sample-zone" id="free-sample"><div class="wrap"><div class="sample-card">
+<span class="sample-badge">FREE SAMPLE CALL</span>
+<h2>Hear it live first, free.</h2>
+<p>Not sure yet? Pick a character, put in your number, and they will call you in the next few minutes with a short free sample call, live and in character. No card and no booking. Just hear exactly what your child would hear. Then picture their face when the phone rings and it is really Santa, calling for them by name.</p>
+<form class="sample-form" id="sample-form" action="https://formsubmit.co/info@ringceptionai.com" method="POST">
+<input type="hidden" name="_subject" value="Santa Hotline FREE SAMPLE"/>
+<input type="hidden" name="_template" value="table"/>
+<input type="hidden" name="_captcha" value="false"/>
+<input type="hidden" name="_next" value="https://ringceptionai.com/santa.html#free-sample"/>
+<input type="hidden" name="request_type" value="free_sample"/>
+<label>Your phone number
+<input type="tel" name="sample_phone" required autocomplete="tel" placeholder="(555) 123-4567"/>
+</label>
+<label>Who should call you?
+<select name="sample_character" required>
+<option value="Santa Claus" selected>Santa Claus</option>
+<option value="Jingle the Elf">Jingle the Elf</option>
+<option value="Pip the Junior Helper Elf">Pip the Elf</option>
+<option value="Rudolph">Rudolph</option>
+<option value="Frosty the Snowman">Frosty the Snowman</option>
+<option value="The Reindeer Gang">The Reindeer Gang</option>
+</select>
+</label>
+<label>Your email, for the follow-up with all the details
+<input type="email" name="sample_email" required autocomplete="email" placeholder="you@example.com"/>
+</label>
+<label class="sample-consent"><input type="checkbox" name="sample_consent" value="yes" required/><span>Yes, call me with one free sample call from the character I picked, and afterward send me one text and one email with the booking link and the details.</span></label>
+<button class="sample-btn" type="submit">Call me with a free sample</button>
+<div class="sample-msg ok" id="sample-ok">Your free sample call is on its way, keep your phone nearby. After the call we will text and email you the booking link.</div>
+<div class="sample-msg already" id="sample-already">That number already got its free sample call. One per number, so everyone gets a turn. You can book the full live call below for $5.</div>
+<p class="sample-fine">One free sample per phone number. Sample calls are short, about a minute. Booking closes Dec 24.</p>
+</form>
+</div></div></section>
 
 <div class="offer-zone"><div class="wrap"><div class="offer-card"><div class="offer-price"><span class="offer-amount">$5</span><span class="offer-per">per live<br/>Santa call</span></div><div class="offer-body"><ul class="offer-includes"><li>A personal live call, up to 3 minutes</li><li>Santa already knows their name and Christmas wishes</li><li>Recording emailed to you after the call</li></ul><div class="offer-promo"><span id="promo-line"><strong>Book by Dec 7 and the personal video add-on is free, a $7 value.</strong></span><span class="countdown" id="promo-countdown"></span></div></div><div class="offer-action"><a class="btn" href="#book">Book a Santa call</a><span class="offer-deadline" id="offer-deadline">Booking closes Dec 24. Christmas Eve slots go first.</span></div></div><p class="offer-steps">Pick a character, pick a time, and the phone rings.</p></div></div>
 
@@ -932,6 +984,44 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   }
   render();
   setInterval(render,1000);
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('sample-form');
+  if(!form) return;
+  function digits(v){return (v||'').replace(/\D/g,'');}
+  form.addEventListener('submit',function(ev){
+    var phone=digits(form.querySelector('[name="sample_phone"]').value);
+    var used=[];
+    try{ used=JSON.parse(localStorage.getItem('santaSampleNumbers')||'[]'); }catch(e){}
+    var ok=document.getElementById('sample-ok');
+    var already=document.getElementById('sample-already');
+    ok.classList.remove('show'); already.classList.remove('show');
+    if(phone && used.indexOf(phone)>=0){
+      ev.preventDefault();
+      already.classList.add('show');
+      already.scrollIntoView({block:'center'});
+      return;
+    }
+    ev.preventDefault();
+    var data={};
+    new FormData(form).forEach(function(v,k){ data[k]=v; });
+    fetch('https://formsubmit.co/ajax/info@ringceptionai.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify(data)
+    }).then(function(r){
+      if(!r.ok) throw new Error('send failed');
+      if(phone){ used.push(phone); try{ localStorage.setItem('santaSampleNumbers',JSON.stringify(used)); }catch(e){} }
+      form.reset();
+      ok.classList.add('show');
+      ok.scrollIntoView({block:'center'});
+    }).catch(function(){
+      form.submit();
+    });
+  });
 })();
 </script>
 </body>
