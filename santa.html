@@ -341,6 +341,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <div class="eyebrow">For the grown-ups, 18+</div>
 <h2>ROAST YOUR FRIENDS anonymously</h2>
 <p class="lead-dark">Same Santa, zero holiday cheer left. He's overworked, underpaid, sarcastic, and completely over it, and he'll call your friend, your coworker, or your brother-in-law and roast their whole year. Book it below: enter the grown-up's name and phone number, and know that the details you type in become the character's material. Adults only. <strong>Rated R:</strong> he swears, he complains nonstop, and he holds nothing back. Not for the easily offended. If a kid picks up, he turns jolly on the spot. If they do not pick up, he tries again, up to 3 attempts before he gives up, and he complains about every single one. The recording of the call is emailed to you, the buyer, never to them.</p>
+<p class="lead-dark"><strong>New: the Secret Santa Message.</strong> Got something somebody needs to hear, but it cannot come from you? Write the message in the booking form below, tick the anonymous box, and the character delivers it live. Something they did, something the whole office knows, something you have been wanting to say for months: Santa says it, and your name never comes up.</p>
 <div class="grid four">
 <article class="card char-card"><img class="char-img" src="fedup-scene.jpg" alt="Fed-Up Santa on the phone at the North Pole" loading="lazy"/><h3>Fed-Up Santa</h3><p>Centuries on the job, no raise, no vacation, and the elves just unionized. He has complaints about Rudolph, Frosty, and Mrs. Claus too, and he is not shy about sharing them. He's read your friend's whole year and he was not impressed.</p><button class="btn pick-char" type="button" data-character="Fed-Up Santa">Pick Fed-Up Santa</button><button class="btn hear-btn" type="button" data-audio="intro-fedup.mp3">🔊 Hear Fed-Up Santa</button></article>
 <article class="card char-card"><img class="char-img" src="grinch-scene.jpg" alt="The Grinch on the phone in his cave on Mount Crumpit" loading="lazy"/><h3>The Grinch</h3><p>Santa's neighbor on Mount Crumpit, and every bit as foul-mouthed as Fed-Up Santa when he gets going. He is rude, cynical, and gloriously offensive about Christmas itself. He hates the noise, the feasts, and especially the singing, and he will tell you all about it, right up until his heart grows a size or two against his will.</p><button class="btn pick-char" type="button" data-character="The Grinch">Pick the Grinch</button><button class="btn hear-btn" type="button" data-audio="intro-grinch.mp3">🔊 Hear the Grinch</button></article>
@@ -395,14 +396,25 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <p class="hint">Santa pitches the roast to the relationship. Pick mystery and he refuses to snitch, which is its own show.</p>
 <label for="cf-reason">The occasion or reason</label>
 <input id="cf-reason" name="call_from_reason" type="text" placeholder="e.g. Payback for the fantasy football group chat"/>
+<label class="choice"><input type="checkbox" id="anon-message" name="anonymous_message" value="Yes - Secret Santa Message, never say who sent it"/><span><strong>Make it anonymous: the Secret Santa Message</strong><span>Santa delivers my message and never says who sent it. My name stays out of the call completely, no hints, no clues.</span></span></label>
 </fieldset>
 <script>
 (function(){
   var fs = document.getElementById('call-from-fields');
+  var anonBox = document.getElementById('anon-message');
+  var cfName = document.getElementById('cf-name');
+  var cfType = document.getElementById('cf-type');
+  function syncAnon(){
+    var anon = !!(anonBox && anonBox.checked);
+    if(cfName){ cfName.disabled = anon; if(anon) cfName.value = ''; }
+    if(cfType){ cfType.disabled = anon; if(anon) cfType.value = 'mystery'; }
+  }
   function sync(){
     var sel = document.querySelector('input[name="character"]:checked');
     fs.style.display = (sel && (sel.value === 'Fed-Up Santa' || sel.value === 'Drunk Santa' || sel.value === 'New York Santa' || sel.value === 'Trump Santa')) ? '' : 'none';
+    syncAnon();
   }
+  if(anonBox) anonBox.addEventListener('change', syncAnon);
   document.addEventListener('click', function(){ setTimeout(sync, 60); });
   document.addEventListener('change', sync);
   sync();
@@ -897,7 +909,9 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     }
     var weeklyHint = document.getElementById('weekly-hint');
     if(weeklyHint) weeklyHint.style.display = adult ? 'none' : '';
-    setText('proud-label', adult ? 'Something they did this year, or a fun detail the character can use' : 'One thing they did well this year, or a fun detail');
+    setText('proud-label', adult ? 'What should Santa say? (the message the character delivers for you)' : 'One thing they did well this year, or a fun detail');
+    var proud = document.getElementById('c-proud');
+    if(proud) proud.placeholder = adult ? "Write it in your words: the thing they need to hear, the thank-you, the office secret, the dirt for the roast..." : 'Learned to ride without training wheels, helps her little brother, loves dinosaurs, has a dog named Biscuit...';
     var weekly = document.getElementById('weekly-package-choice');
     var weeklyRadio = weekly ? weekly.querySelector('input[name="package"]') : null;
     if(weekly) weekly.style.display = adult ? 'none' : '';
