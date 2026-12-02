@@ -269,7 +269,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <section class="sample-zone" id="free-sample"><div class="wrap"><div class="sample-card">
 <span class="sample-badge">FREE SAMPLE CALL</span>
 <h2>Hear it live first, free.</h2>
-<p>Not sure yet? Pick a character, put in your number, and they will call you in the next few minutes with a short free sample call, live and in character. No card and no booking. Just hear exactly what your child would hear. Then picture their face when the phone rings and it is really Santa, calling for them by name.</p>
+<p id="sample-body">Not sure yet? Pick a character, put in your number, and they will call you in the next few minutes with a short free sample call, live and in character. No card and no booking. Just hear exactly what your child would hear. Then picture their face when the phone rings and it is really Santa, calling for them by name.</p>
 <form class="sample-form" id="sample-form" action="https://formsubmit.co/info@ringceptionai.com" method="POST">
 <input type="hidden" name="_subject" value="Santa Hotline FREE SAMPLE"/>
 <input type="hidden" name="_template" value="table"/>
@@ -342,7 +342,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <h2>ROAST YOUR FRIENDS anonymously</h2>
 <p class="lead-dark">Same Santa, zero holiday cheer left. He's overworked, underpaid, sarcastic, and completely over it, and he'll call your friend, your coworker, or your brother-in-law and roast their whole year. Book it below: enter the grown-up's name and phone number, and know that the details you type in become the character's material. Adults only. <strong>Rated R:</strong> he swears, he complains nonstop, and he holds nothing back. Not for the easily offended. If a kid picks up, he turns jolly on the spot. If they do not pick up, he tries again, up to 3 attempts before he gives up, and he complains about every single one. The recording of the call is emailed to you, the buyer, never to them.</p>
 <p class="lead-dark"><strong>New: the Secret Santa Message.</strong> Got something somebody needs to hear, but it cannot come from you? Write the message in the booking form below, tick the anonymous box, and the character delivers it live. Something they did, something the whole office knows, something you have been wanting to say for months: Santa says it, and your name never comes up.</p>
-<div class="grid four">
+<div class="grid three">
 <article class="card char-card"><img class="char-img" src="fedup-scene.jpg" alt="Fed-Up Santa on the phone at the North Pole" loading="lazy"/><h3>Fed-Up Santa</h3><p>Centuries on the job, no raise, no vacation, and the elves just unionized. He has complaints about Rudolph, Frosty, and Mrs. Claus too, and he is not shy about sharing them. He's read your friend's whole year and he was not impressed.</p><button class="btn pick-char" type="button" data-character="Fed-Up Santa">Pick Fed-Up Santa</button><button class="btn hear-btn" type="button" data-audio="intro-fedup.mp3">🔊 Hear Fed-Up Santa</button></article>
 <article class="card char-card"><img class="char-img" src="grinch-scene.jpg" alt="The Grinch on the phone in his cave on Mount Crumpit" loading="lazy"/><h3>The Grinch</h3><p>Santa's neighbor on Mount Crumpit, and every bit as foul-mouthed as Fed-Up Santa when he gets going. He is rude, cynical, and gloriously offensive about Christmas itself. He hates the noise, the feasts, and especially the singing, and he will tell you all about it, right up until his heart grows a size or two against his will.</p><button class="btn pick-char" type="button" data-character="The Grinch">Pick the Grinch</button><button class="btn hear-btn" type="button" data-audio="intro-grinch.mp3">🔊 Hear the Grinch</button></article>
 <article class="card char-card"><img class="char-img" src="drunksanta-scene.jpg" alt="Drunk Santa on the phone at the North Pole, eggnog mug in hand" loading="lazy"/><h3>Drunk Santa</h3><p>Santa after an eggnog bender: hiccups, a slight slur, and total overconfidence. He calls your friend and delivers a hardcore sarcastic roast of their whole year, fueled by whatever dirt you hand him. Adults only, 18+. Rated R, and if a kid picks up, he sobers up into regular jolly Santa on the spot.</p><button class="btn pick-char" type="button" data-character="Drunk Santa">Pick Drunk Santa</button><button class="btn hear-btn" type="button" data-audio="intro-drunksanta.mp3">🔊 Hear Drunk Santa</button></article>
@@ -879,6 +879,23 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
       hero.parentNode.insertBefore(bar, hero.nextSibling);
     }
   }
+  /* Grown-ups view reorder (owner, 2026-12-02): in adults mode the sample
+     call block sits below the grown-ups section, so the adult characters
+     come first. Kids mode keeps the sample block in its original spot,
+     right under the price strip. Same move-the-node pattern as placeBar. */
+  var sampleZone = document.querySelector('section.sample-zone');
+  var bookSection = document.getElementById('book');
+  var priceStrip = document.querySelector('.price-strip');
+  function placeSample(mode){
+    if(!sampleZone || !sampleZone.parentNode) return;
+    if(mode === 'adults'){
+      if(bookSection && bookSection.parentNode) bookSection.parentNode.insertBefore(sampleZone, bookSection);
+    } else {
+      if(priceStrip && priceStrip.parentNode) priceStrip.parentNode.insertBefore(sampleZone, priceStrip.nextSibling);
+    }
+  }
+  var sampleBody = document.getElementById('sample-body');
+  var sampleBodyKids = sampleBody ? sampleBody.textContent : '';
   function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
   function syncForm(mode){
     var adult = mode === 'adults';
@@ -922,10 +939,33 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
         if(single){ single.checked = true; single.dispatchEvent(new Event('change', {bubbles:true})); }
       }
     }
+    /* Sample call box (owner, 2026-12-02): grown-ups mode gets adult
+       wording with no mention of children, and the sample dropdown lists
+       the adult characters. Kids mode restores the original sample copy
+       and the kids character list, word for word. */
+    if(sampleBody){
+      sampleBody.textContent = adult ? 'Not sure yet? Pick a character, put in your number, and they will call you in the next few minutes with a short free sample call, live and in character. No card and no booking. Just hear exactly what your coworker, your brother, or your Secret Santa target would hear when the phone rings and it is really them, calling by name.' : sampleBodyKids;
+    }
+    var sampleSel = document.querySelector('select[name="sample_character"]');
+    if(sampleSel){
+      var sampleOpts = adult ? [['Fed-Up Santa','Fed-Up Santa'],['The Grinch','The Grinch'],['Drunk Santa','Drunk Santa'],['New York Santa','New York Santa'],['Trump Santa','Trump Santa']] : [['Santa Claus','Santa Claus'],['Jingle the Elf','Jingle the Elf'],['Pip the Junior Helper Elf','Pip the Elf'],['Rudolph','Rudolph'],['Frosty the Snowman','Frosty the Snowman'],['The Reindeer Gang','The Reindeer Gang']];
+      var sampleCur = sampleSel.value;
+      sampleSel.innerHTML = '';
+      sampleOpts.forEach(function(o){
+        var opt = document.createElement('option');
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sampleSel.appendChild(opt);
+      });
+      var sampleHas = false;
+      for(var si = 0; si < sampleSel.options.length; si++){ if(sampleSel.options[si].value === sampleCur){ sampleHas = true; break; } }
+      sampleSel.value = sampleHas ? sampleCur : sampleOpts[0][0];
+    }
   }
   function setMode(mode){
     document.body.setAttribute('data-mode', mode);
     placeBar(mode);
+    placeSample(mode);
     syncForm(mode);
     btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-mode') === mode); });
     var fed = document.querySelector('input[name="character"][value="Fed-Up Santa"]');
@@ -942,6 +982,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   btns.forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-set-mode')); }); });
   var initialMode = document.body.getAttribute('data-mode') || 'kids';
   placeBar(initialMode);
+  placeSample(initialMode);
   syncForm(initialMode);
 })();
 </script>
