@@ -345,6 +345,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <article class="card char-card"><img class="char-img" src="fedup-scene.jpg" alt="Fed-Up Santa on the phone at the North Pole" loading="lazy"/><h3>Fed-Up Santa</h3><p>Centuries on the job, no raise, no vacation, and the elves just unionized. He has complaints about Rudolph, Frosty, and Mrs. Claus too, and he is not shy about sharing them. He's read your friend's whole year and he was not impressed.</p><button class="btn pick-char" type="button" data-character="Fed-Up Santa">Pick Fed-Up Santa</button><button class="btn hear-btn" type="button" data-audio="intro-fedup.mp3">🔊 Hear Fed-Up Santa</button></article>
 <article class="card char-card"><img class="char-img" src="grinch-scene.jpg" alt="The Grinch on the phone in his cave on Mount Crumpit" loading="lazy"/><h3>The Grinch</h3><p>Santa's neighbor on Mount Crumpit, and every bit as foul-mouthed as Fed-Up Santa when he gets going. He is rude, cynical, and gloriously offensive about Christmas itself. He hates the noise, the feasts, and especially the singing, and he will tell you all about it, right up until his heart grows a size or two against his will.</p><button class="btn pick-char" type="button" data-character="The Grinch">Pick the Grinch</button><button class="btn hear-btn" type="button" data-audio="intro-grinch.mp3">🔊 Hear the Grinch</button></article>
 <article class="card char-card"><img class="char-img" src="drunksanta-scene.jpg" alt="Drunk Santa on the phone at the North Pole, eggnog mug in hand" loading="lazy"/><h3>Drunk Santa</h3><p>Santa after an eggnog bender: hiccups, a slight slur, and total overconfidence. He calls your friend and delivers a hardcore sarcastic roast of their whole year, fueled by whatever dirt you hand him. Adults only, 18+. Rated R, and if a kid picks up, he sobers up into regular jolly Santa on the spot.</p><button class="btn pick-char" type="button" data-character="Drunk Santa">Pick Drunk Santa</button><button class="btn hear-btn" type="button" data-audio="intro-drunksanta.mp3">🔊 Hear Drunk Santa</button></article>
+<article class="card char-card"><img class="char-img" src="newyork-scene.jpg" alt="New York Santa on the phone in his office over a deli, pointing at the list" loading="lazy"/><h3>New York Santa</h3><p>Santa out of a cramped office over a deli: three coffees deep, a bagel going cold, and a naughty list longer than the subway line. He calls your friend and roasts their whole year at full New York speed, blunt, loud, and zero patience. Adults only, 18+. Rated R, and if a kid picks up, he drops the act and goes full jolly Santa on the spot.</p><button class="btn pick-char" type="button" data-character="New York Santa">Pick New York Santa</button><button class="btn hear-btn" type="button" data-audio="intro-newyork.mp3">🔊 Hear New York Santa</button></article>
 
 </div>
 </div></section>
@@ -368,11 +369,12 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <label class="choice adults-only"><input type="radio" name="character" value="Fed-Up Santa"/><img class="char-thumb" src="fedup-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Fed-Up Santa (adults only, 18+)</strong><span>For grown-ups, not kids. Sarcastic, overworked, underpaid, and ready to roast the adult you book him for.</span></span></label>
 <label class="choice adults-only"><input type="radio" name="character" value="The Grinch"/><img class="char-thumb" src="grinch-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>The Grinch</strong><span>The original Christmas grump, calling from Mount Crumpit. Rude and offensive about the whole holiday, sly, theatrical, strictly for the grown-ups, and softens by the end despite himself.</span></span></label>
 <label class="choice adults-only"><input type="radio" name="character" value="Drunk Santa"/><img class="char-thumb" src="drunksanta-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>Drunk Santa (adults only, 18+)</strong><span>Santa after an eggnog bender: hiccups, a slight slur, total overconfidence, and a hardcore sarcastic roast of the adult you book him for.</span></span></label>
+<label class="choice adults-only"><input type="radio" name="character" value="New York Santa"/><img class="char-thumb" src="newyork-scene-thumb.jpg" alt="" loading="lazy"/><span><strong>New York Santa (adults only, 18+)</strong><span>Santa at full New York speed: loud, blunt, and out of patience, roasting the adult you book him for from his office over the deli.</span></span></label>
 </fieldset>
 
 <fieldset id="call-from-fields" style="display:none">
 <legend>Who is this call from?</legend>
-<p class="hint">Fed-Up Santa and Drunk Santa open the call by telling them exactly who sent him, and why. He will absolutely hold you responsible.</p>
+<p class="hint">Fed-Up Santa, Drunk Santa, and New York Santa open the call by telling them exactly who sent him, and why. He will absolutely hold you responsible.</p>
 <label for="cf-name">Your name (Santa will say who sent him)</label>
 <input id="cf-name" name="call_from_name" type="text" placeholder="e.g. Marcus from the office"/>
 <label for="cf-type">Who are you to them?</label>
@@ -396,7 +398,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   var fs = document.getElementById('call-from-fields');
   function sync(){
     var sel = document.querySelector('input[name="character"]:checked');
-    fs.style.display = (sel && (sel.value === 'Fed-Up Santa' || sel.value === 'Drunk Santa')) ? '' : 'none';
+    fs.style.display = (sel && (sel.value === 'Fed-Up Santa' || sel.value === 'Drunk Santa' || sel.value === 'New York Santa')) ? '' : 'none';
   }
   document.addEventListener('click', function(){ setTimeout(sync, 60); });
   document.addEventListener('change', sync);
@@ -615,6 +617,15 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     var url;
     if(pkg.indexOf('surprise')!==-1){url=(videoPaid?(letterPaid?LINKS.surpriseVideoLetter:LINKS.surpriseVideo):(letterPaid?LINKS.surpriseLetter:LINKS.surprise))[activeExtraCount()];}
     else{url=(videoPaid?(letterPaid?LINKS.singleVideoLetter:LINKS.singleVideo):(letterPaid?LINKS.singleLetter:LINKS.single))[activeExtraCount()];}
+    /* New York Santa (2026-12-02) has his own Stripe links for the base
+       single and weekly packages, with and without the letter add-on.
+       Group extras and video combos keep the shared links above; the
+       booking form carries the character either way. */
+    var charSel=document.querySelector('input[name="character"]:checked');
+    if(charSel&&charSel.value==='New York Santa'&&activeExtraCount()===0&&!videoPaid){
+      var NY_LINKS={single:'https://buy.stripe.com/9B600j9Tw3sU0Oc4Bi6c01p',surprise:'https://buy.stripe.com/3cIaEXaXA0gIbsQ4Bi6c01q',singleLetter:'https://buy.stripe.com/bJeeVd8Psd3u1Sgd7O6c01r',surpriseLetter:'https://buy.stripe.com/fZu28rd5Id3ubsQ9VC6c01s'};
+      url=(pkg.indexOf('surprise')!==-1?(letterPaid?NY_LINKS.surpriseLetter:NY_LINKS.surprise):(letterPaid?NY_LINKS.singleLetter:NY_LINKS.single));
+    }
     if(email){url+='?prefilled_email='+encodeURIComponent(email);}
     document.getElementById('fs-next').value=url;
     var total=(pkg.indexOf('surprise')!==-1?12:5)+(videoPaid?7:0)+(letterPaid?5:0)+activeExtraCount()*EXTRA_PRICE;
@@ -895,7 +906,8 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     if(mode === 'adults' && fed && !fed.checked){ fed.checked = true; fed.dispatchEvent(new Event('change', {bubbles:true})); }
     var grinch = document.querySelector('input[name="character"][value="The Grinch"]');
     var drunk = document.querySelector('input[name="character"][value="Drunk Santa"]');
-    if(mode === 'kids' && ((fed && fed.checked) || (grinch && grinch.checked) || (drunk && drunk.checked))){
+    var newyork = document.querySelector('input[name="character"][value="New York Santa"]');
+    if(mode === 'kids' && ((fed && fed.checked) || (grinch && grinch.checked) || (drunk && drunk.checked) || (newyork && newyork.checked))){
       var santa = document.querySelector('input[name="character"][value="Santa Claus"]');
       if(santa){ santa.checked = true; santa.dispatchEvent(new Event('change', {bubbles:true})); }
     }
