@@ -435,7 +435,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <fieldset id="video-fieldset">
 <legend>3. Add a personalized video? (optional)</legend>
-<label class="choice"><input type="checkbox" id="video-addon" name="video_addon" value="Personalized video - add $7"/><span><strong>Personalized video message: add $7</strong><span>The character you picked above records a video talking right to your child by name, with their Christmas wishes and proud moment woven in. It arrives in your email to keep, save, and share with family. <strong id="video-free-note">Free when you book by Dec 7.</strong></span></span></label>
+<label class="choice"><input type="checkbox" id="video-addon" name="video_addon" value="Personalized video - add $7"/><span><strong id="video-price-label">Personalized video message: add $7</strong><span>The character you picked above records a video talking right to your child by name, with their Christmas wishes and proud moment woven in. It arrives in your email to keep, save, and share with family. <strong id="video-free-note">Free when you book by Dec 7.</strong></span></span></label>
 </fieldset>
 
 <fieldset id="letter-fieldset">
@@ -1044,6 +1044,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   var cd=document.getElementById('promo-countdown');
   var dl=document.getElementById('offer-deadline');
   var vn=document.getElementById('video-free-note');
+  var vpl=document.getElementById('video-price-label');
   if(!cd)return;
   var PROMO_END=new Date('2026-12-07T23:59:59-06:00').getTime();
   var SEASON_END=new Date('2026-12-24T23:59:59-06:00').getTime();
@@ -1052,8 +1053,10 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     var now=Date.now();
     var target;
     if(now<=PROMO_END){
+      if(vpl)vpl.textContent='Personalized video message: FREE through Dec 7 (a $7 value)';
       target=PROMO_END;
     }else{
+      if(vpl)vpl.textContent='Personalized video message: add $7';
       if(line)line.innerHTML='<strong>Booking closes Dec 24. Christmas Eve slots go first.</strong>';
       if(dl)dl.style.display='none';
       if(vn)vn.style.display='none';
