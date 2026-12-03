@@ -18,6 +18,23 @@ h1{letter-spacing:-.04em;line-height:1.12;font-size:clamp(2rem,6vw,3.2rem);margi
 .card p{color:var(--muted)}
 footer{background:#07271a;color:#fdf8ec;padding:30px 0;text-align:center}footer a{color:#ffd166}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '2228960424694784');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <section class="hero"><div class="wrap"><div class="eyebrow">Santa Hotline</div><h1>You're booked. The North Pole has it from here. 🎅</h1><p id="thanks-sub">Your payment went through and your call is on the sleigh schedule.</p><p id="thanks-voucher" style="display:none">Voucher received. We verify every Groupon voucher code before the call goes on the sleigh schedule, then we email you once it is confirmed. Nothing more to pay today.</p></div></section>
@@ -41,6 +58,24 @@ footer{background:#07271a;color:#fdf8ec;padding:30px 0;text-align:center}footer 
     if(sub){sub.style.display='none';}
     if(note){note.style.display='block';}
     if(card){card.style.display='block';}
+  } else {
+    /* Meta Purchase event (owner, 2026-12-03): this page is where Stripe
+       sends buyers after a completed payment, so a paid landing here is
+       a genuinely completed booking. The amount is the total the buyer
+       configured on santa.html, stashed at booking time; it fires once
+       and the stash is cleared, so a refresh or a later visit cannot
+       fire it again. Voucher landings (?voucher=1) skip this entirely:
+       no payment happened. If no fresh stash exists, no event fires
+       rather than firing with a guessed amount. */
+    try{
+      var total=parseFloat(localStorage.getItem('santaBookingTotal')||'');
+      var at=parseInt(localStorage.getItem('santaBookingTotalAt')||'0',10);
+      localStorage.removeItem('santaBookingTotal');
+      localStorage.removeItem('santaBookingTotalAt');
+      if(isFinite(total) && total>0 && at && (Date.now()-at)<6*60*60*1000 && typeof fbq === 'function'){
+        fbq('track', 'Purchase', {value: total, currency: 'USD'});
+      }
+    }catch(e){}
   }
 })();
 </script>
