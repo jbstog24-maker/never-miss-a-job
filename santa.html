@@ -72,6 +72,7 @@ section{padding:56px 0}.white{background:var(--paper)}
 .sample-msg.show{display:block}
 .sample-msg.ok{background:#e7f6ec;color:#14532d;border:2px solid #2e7d4f}
 .sample-msg.already{background:#fdf3d8;color:#7a5410;border:2px solid var(--gold)}
+.sample-msg.error{background:#fdecec;color:var(--red-dark);border:2px solid var(--red)}
 .num{display:grid;place-items:center;width:46px;height:46px;background:var(--red);color:white;border-radius:50%;font-weight:800}
 .form-card{background:var(--paper);padding:24px;border-radius:24px;border:2px solid var(--gold);box-shadow:0 20px 50px #21301f14;max-width:860px;margin:auto}
 form fieldset{border:0;padding:0;margin:0 0 10px}form legend{font-size:1.15rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);padding:22px 0 2px}
@@ -296,6 +297,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <button class="sample-btn" type="submit">Call me with a free sample</button>
 <div class="sample-msg ok" id="sample-ok">Your free sample call is on its way, keep your phone nearby. After the call we will text and email you the booking link.</div>
 <div class="sample-msg already" id="sample-already">That number already got its free sample call. One per number, so everyone gets a turn. You can book the full live call below for $5.</div>
+<div class="sample-msg error" id="sample-error">That phone number looks incomplete. Please enter the full 10-digit number so Santa can reach you.</div>
 <p class="sample-fine">One free sample per phone number. Sample calls are short, about a minute. Booking closes Dec 24.</p>
 </form>
 </div></div></section>
@@ -1088,6 +1090,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   }
   var ok=document.getElementById('sample-ok');
   var already=document.getElementById('sample-already');
+  var err=document.getElementById('sample-error');
   // FormSubmit returns the visitor to santa.html?sample=sent#free-sample
   // after a sample request posts. Show the success message and record the
   // number left pending at submit time in the one-per-number guard.
@@ -1118,6 +1121,18 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     var phone=digits(form.querySelector('[name="sample_phone"]').value);
     var used=loadUsed();
     ok.classList.remove('show'); already.classList.remove('show');
+    if(err) err.classList.remove('show');
+    // Phone length check (2026-12-04): a valid number is exactly 10
+    // digits, or 11 digits starting with 1. Anything else (including a
+    // 9-digit number) never reaches FormSubmit, so it cannot return as
+    // sample=sent, fire the conversion events, or be rejected later by
+    // the sample worker as bad_phone with no call placed.
+    var validPhone=(phone.length===10)||(phone.length===11&&phone.charAt(0)==='1');
+    if(!validPhone){
+      ev.preventDefault();
+      if(err){ err.classList.add('show'); err.scrollIntoView({block:'center'}); }
+      return;
+    }
     if(phone && used.indexOf(phone)>=0){
       ev.preventDefault();
       already.classList.add('show');
