@@ -68,6 +68,7 @@ section{padding:56px 0}.white{background:var(--paper)}
 .sample-btn{background:var(--red);color:#fff;font-size:1.2rem;font-weight:900;min-height:58px;border:none;border-radius:999px;cursor:pointer;width:100%;box-shadow:0 8px 20px #c1272d55}
 .sample-btn:hover{background:var(--red-dark)}
 .sample-fine{font-size:.88rem;color:var(--muted);margin:0}
+.sample-privacy{font-size:.95rem;color:var(--ink);background:#fdf3d8;border:2px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0;line-height:1.5}
 .sample-msg{display:none;border-radius:12px;padding:14px 16px;font-weight:700;margin-top:4px}
 .sample-msg.show{display:block}
 .sample-msg.ok{background:#e7f6ec;color:#14532d;border:2px solid #2e7d4f}
@@ -290,12 +291,13 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <option value="The Reindeer Gang">The Reindeer Gang</option>
 </select>
 </label>
-<label>Your email, for the follow-up with all the details
-<input type="email" name="sample_email" required autocomplete="email" placeholder="you@example.com"/>
+<label>Email (optional, for the booking link and a copy of the details)
+<input type="email" name="sample_email" autocomplete="email" placeholder="you@example.com"/>
 </label>
-<label class="sample-consent"><input type="checkbox" name="sample_consent" value="yes" required/><span>Yes, call me with one free sample call from the character I picked, and afterward send me one text and one email with the booking link and the details.</span></label>
+<label class="sample-consent"><input type="checkbox" name="sample_consent" value="yes" required/><span>Yes, call me with one free sample call from the character I picked, and afterward send me a few follow-up texts and emails with the booking link. Reply STOP anytime to end the texts.</span></label>
 <button class="sample-btn" type="submit">Call me with a free sample</button>
-<div class="sample-msg ok" id="sample-ok">Your free sample call is on its way, keep your phone nearby. After the call we will text and email you the booking link.</div>
+<p class="sample-privacy">Your number stays private. We will never sell or share your phone number, and we will not spam you. We only use it for your sample call and a few booking follow-ups, and you can reply STOP anytime to end the texts.</p>
+<div class="sample-msg ok" id="sample-ok">Your free sample call is on its way, keep your phone nearby. After the call we will text you the booking link, and email it too if you gave us your email.</div>
 <div class="sample-msg already" id="sample-already">That number already got its free sample call. One per number, so everyone gets a turn. You can book the full live call below for $5.</div>
 <div class="sample-msg error" id="sample-error">That phone number looks incomplete. Please enter the full 10-digit number so Santa can reach you.</div>
 <p class="sample-fine">One free sample per phone number. Sample calls are short, about a minute. Booking closes Dec 24.</p>
