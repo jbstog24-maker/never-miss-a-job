@@ -207,6 +207,9 @@ img,video,svg{max-width:100%}
 .sticky-book .btn{min-height:46px;padding:10px 22px;flex:none}
 footer{padding-bottom:104px}
 }
+
+/* Conversion refresh */
+.santa-header .brand>span:last-child{display:grid;gap:3px}.santa-header .brand>span:last-child span{font-size:.74rem;letter-spacing:0}.header-help{font-size:.9rem;color:var(--cream);white-space:nowrap}.hero-layout{display:grid;gap:24px;align-items:center}.hero-price{display:flex;align-items:center;gap:12px;margin:14px 0}.hero-price strong{font-size:2.7rem;color:var(--gold-soft);line-height:1}.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}.hero-cta .preview-btn{background:transparent;border:1px solid var(--gold-soft);width:auto;margin:0}.hero-cta .preview-btn:hover{background:#ffffff15}.hero-art{margin:0}.mode-bar{position:static;box-shadow:none}.mode-bar-in{padding:10px 0;gap:10px}.mode-btn{font-size:.9rem;min-height:42px;padding:8px 16px}.mode-label{font-size:.95rem}.mode-toggle{box-shadow:none}.booking-progress{display:flex;gap:6px;margin:20px 0 8px;padding:0;list-style:none}.booking-progress li{flex:1;text-align:center;font-size:.83rem;font-weight:700;border-bottom:4px solid var(--line);padding:8px 0;color:var(--muted)}.booking-progress li[aria-current=step]{border-color:var(--pine);color:var(--pine)}.booking-step[hidden]{display:none!important}.booking-actions{display:flex;gap:12px;align-items:center}.booking-actions .btn{width:auto;flex:1}.booking-actions .back{background:white;color:var(--pine);border:1px solid var(--pine)}.booking-actions [hidden]{display:none!important}.booking-addons{margin:18px 0;border:1px solid var(--line);border-radius:12px;padding:12px 16px}.booking-addons summary{font-weight:800;cursor:pointer}.booking-total{font-weight:800;color:var(--pine);font-size:1.12rem;margin:16px 0 0}.booking-step .choice{padding:12px}.booking-step legend{padding-top:12px}.booking-step .hint{line-height:1.45}.santa-faq{max-width:860px;margin:auto}.santa-faq details{background:white;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0}.santa-faq summary{font-weight:800;cursor:pointer}.santa-faq p{margin:10px 0 0}.booking-step textarea{min-height:72px}@media(min-width:760px){.hero-layout{grid-template-columns:1.1fr 1fr}.hero h1{font-size:clamp(2.3rem,4vw,3.6rem)}}@media(max-width:759px){.santa-header .wrap{min-height:62px}.santa-header .header-help{margin-left:auto}.hero-cta{display:grid;grid-template-columns:1fr}.hero-cta .btn{width:100%}.hero{padding-bottom:32px}.form-card{padding:18px}.hero-art{max-height:270px;object-fit:cover}}
 </style>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y4YW8589B1"></script>
@@ -246,27 +249,28 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     if(now - lastFire < 3000){ return; }
     lastFire = now;
     if(typeof fbq === 'function'){ fbq('track', 'InitiateCheckout'); }
+    if(typeof gtag === 'function'){gtag('event','begin_checkout',{currency:'USD'});}
   }
   document.addEventListener('click', function(e){
     var t = e.target;
     if(!t || typeof t.closest !== 'function'){ return; }
-    if(t.closest('a[href*="buy.stripe.com"]') || t.closest('#santa-submit')){
+    if(t.closest('a[href*="buy.stripe.com"]')){
       fireInitiateCheckout();
     }
   });
   document.addEventListener('submit', function(e){
-    if(e.target && e.target.id === 'santa-form'){ fireInitiateCheckout(); }
-  }, true);
+    if(e.target && e.target.id === 'santa-form' && !e.defaultPrevented){ fireInitiateCheckout(); }
+  });
 })();
 </script>
 </head>
 <body data-mode="kids">
-<header class="site-header"><div class="wrap"><a aria-label="Ringception AI home" class="brand" href="index.html"><img alt="Ringception AI" class="brand-logo-img" height="56" src="logo.png" width="56"/><span>Ringception <span>AI</span></span></a><nav aria-label="Main navigation"><a class="nav-lang" href="es/index.html">Español</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><span class="nav-more"><button class="nav-more-btn" type="button" aria-haspopup="true">More <span aria-hidden="true">▾</span></button><span class="nav-drop"><a href="blog.html">Blog</a><a class="nav-portal" href="https://portal.ringceptionai.com">Portal</a><a class="nav-login" href="https://portal.ringceptionai.com">Log in</a></span></span></nav><span style="font-size:.9rem;color:#fdf8ec">Questions? Call the demo line: <a href="tel:+12147853805" style="color:#ffd166;font-weight:600">(214) 785-3805</a></span><a class="nav-signup" href="#free-sample">Free sample call</a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a class="mobile-menu-signup" href="#free-sample">Get a free sample call</a><a class="mobile-menu-portal" href="https://portal.ringceptionai.com">Portal</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="blog.html">Blog</a><a href="https://portal.ringceptionai.com">Log in</a></nav></div></header>
+<header class="site-header santa-header"><div class="wrap"><a aria-label="Santa Hotline home" class="brand" href="santa.html"><img alt="" class="brand-logo-img" height="56" src="logo.png" width="56"/><span>Santa Hotline <span>by Ringception AI</span></span></a><a class="header-help" href="mailto:info@ringceptionai.com">Need help?</a><a class="nav-signup" href="#book">Book a $5 call</a></div></header>
 
 <main>
-<section class="kids-only hero"><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap"><div class="lights" id="lights" aria-hidden="true"></div><div class="eyebrow light">🎄 The Santa Hotline 🎄</div><h1>A live call from the North Pole, just for your child.</h1><p class="lead">Pick Santa Claus, Jingle the Elf, Pip the Elf, Rudolph, or Frosty the Snowman. Tell us your child's name and what they are wishing for. At the time you choose, the phone rings, and they have a real, live conversation. Your child can ask questions and tell stories, and the character answers right back, in real time. After the call, we email you the recording to keep forever.</p><p class="hero-cta"><a class="btn" href="#free-sample">Hear a free sample call first</a></p><p class="hero-cta-sub">Free, live, and in character. No card needed. Ready to book? <a href="#book">Book the full call, $5</a>.</p><div class="char-strip"><span class="char-chip"><span class="char-emoji" aria-hidden="true">🎅</span>Santa Claus</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🧝</span>Jingle the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🍬</span>Pip the Elf</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">🦌</span>Rudolph</span><span class="char-chip"><span class="char-emoji" aria-hidden="true">⛄</span>Frosty the Snowman</span></div><p class="escape">One call is $5. Or get Weekly surprise calls until Christmas Eve for $12: a surprise character calls once a week, one payment, no subscription. Every call is up to 3 minutes of pure Christmas magic. <a href="#book">Book a call ↓</a></p><img class="hero-art" src="santa-hero.jpg" alt="Santa Claus on the phone at the North Pole workshop, with Rudolph, Jingle the Elf, Pip the Elf, and Frosty the Snowman gathered around" width="2112" height="1168"/></div></section>
+<section class="kids-only hero"><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap hero-layout"><div><div class="lights" id="lights" aria-hidden="true"></div><div class="eyebrow light">The North Pole Hotline</div><h1>Imagine their face when Santa calls them by name.</h1><p class="lead">Surprise your child with a personalized, live AI-powered conversation with Santa or a favorite North Pole friend. They can ask questions, share their wishes and hear the character answer back.</p><p class="hero-price"><strong>$5</strong> <span>per call · up to 3 minutes</span></p><div class="hero-cta"><a class="btn" href="#book">Schedule my Santa call</a><button class="btn hear-btn preview-btn" type="button" data-audio="intro-santa.mp3">▶ Hear Santa first</button></div><p class="hero-cta-sub">Recording emailed to you · Secure Stripe payment · Choose your own time</p><p class="hero-cta-sub"><a href="#free-sample">Prefer a free sample phone call?</a></p></div><img class="hero-art" src="santa-hero.jpg" alt="Santa and his North Pole friends in the workshop" width="2112" height="1168" fetchpriority="high"/></div></section>
 
-<div class="price-strip"><div class="wrap"><p>A live call from Santa, just $5</p><a class="btn" href="#book">Book a call</a></div></div>
+<div class="price-strip kids-only"><div class="wrap"><p>A live call from Santa, just $5</p><a class="btn" href="#book">Book a call</a></div></div>
 
 <section class="sample-zone" id="free-sample"><div class="wrap"><div class="sample-card">
 <span class="sample-badge">FREE SAMPLE CALL</span>
@@ -304,9 +308,9 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 </form>
 </div></div></section>
 
-<div class="offer-zone"><div class="wrap"><div class="offer-card"><div class="offer-price"><span class="offer-amount">$5</span><span class="offer-per">per live<br/>Santa call</span></div><div class="offer-body"><ul class="offer-includes"><li>A personal live call, up to 3 minutes</li><li>Santa already knows their name and Christmas wishes</li><li>Recording emailed to you after the call</li></ul><div class="offer-promo"><span id="promo-line"><strong>Book by Dec 7 and the personal video add-on is free, a $7 value.</strong></span><span class="countdown" id="promo-countdown"></span></div></div><div class="offer-action"><a class="btn" href="#book">Book a Santa call</a><span class="offer-deadline" id="offer-deadline">Booking closes Dec 24. Christmas Eve slots go first.</span></div></div><p class="offer-steps">Pick a character, pick a time, and the phone rings.</p></div></div>
+<div class="offer-zone kids-only"><div class="wrap"><div class="offer-card"><div class="offer-price"><span class="offer-amount">$5</span><span class="offer-per">per live<br/>Santa call</span></div><div class="offer-body"><ul class="offer-includes"><li>A personal live call, up to 3 minutes</li><li>Santa already knows their name and Christmas wishes</li><li>Recording emailed to you after the call</li></ul><div class="offer-promo"><span id="promo-line"><strong>Christmas Eve booking deadline: December 24.</strong></span><span class="countdown" id="promo-countdown"></span></div></div><div class="offer-action"><a class="btn" href="#book">Book a Santa call</a><span class="offer-deadline" id="offer-deadline">Booking closes December 24 at 11:59 PM Central.</span></div></div><p class="offer-steps">Pick a character, pick a time, and the phone rings.</p></div></div>
 
-<div class="mode-bar"><div class="wrap mode-bar-in"><span class="mode-label">Who is the call for?</span><span class="mode-toggle"><button type="button" class="mode-btn active" data-set-mode="kids">🎄 For Kids</button><button type="button" class="mode-btn" data-set-mode="adults">🍸 For Grown-Ups · 18+</button></span><span class="share-wrap"><button type="button" class="share-btn" id="share-btn" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu">↗ Share</button><span class="share-menu" id="share-menu" role="menu" hidden><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on Facebook</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline&url=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on X</a><a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on WhatsApp</a><a role="menuitem" href="mailto:?subject=Santa%20Hotline%20from%20Ringception%20AI&body=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline%3A%0A%0Ahttps%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share by email</a><button type="button" id="copy-share-link" role="menuitem">Copy link</button><span class="share-status" id="share-status" aria-live="polite"></span></span></span></div></div>
+<div class="mode-bar"><div class="wrap mode-bar-in"><span class="mode-label kids-only">Looking for something different?</span><span class="mode-label adults-only">Santa After Dark · 18+</span><span class="mode-toggle"><button type="button" class="mode-btn active" data-set-mode="kids">🎄 For Kids</button><button type="button" class="mode-btn" data-set-mode="adults">Santa After Dark · 18+</button></span><span class="share-wrap"><button type="button" class="share-btn" id="share-btn" aria-haspopup="true" aria-expanded="false" aria-controls="share-menu">↗ Share</button><span class="share-menu" id="share-menu" role="menu" hidden><a role="menuitem" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on Facebook</a><a role="menuitem" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline&url=https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on X</a><a role="menuitem" target="_blank" rel="noopener" href="https://wa.me/?text=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline%20https%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share on WhatsApp</a><a role="menuitem" href="mailto:?subject=Santa%20Hotline%20from%20Ringception%20AI&body=Book%20a%20live%20call%20from%20Santa%20and%20friends%20at%20the%20Santa%20Hotline%3A%0A%0Ahttps%3A%2F%2Fwww.ringceptionai.com%2Fsanta.html">Share by email</a><button type="button" id="copy-share-link" role="menuitem">Copy link</button><span class="share-status" id="share-status" aria-live="polite"></span></span></span></div></div>
 
 
 <section class="kids-only"><div class="wrap">
@@ -343,9 +347,9 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <section class="adults-only white"><div class="wrap">
 <div class="eyebrow">For the grown-ups, 18+</div>
-<h2>ROAST YOUR FRIENDS anonymously</h2>
-<p class="lead-dark">Same Santa, zero holiday cheer left. He's overworked, underpaid, sarcastic, and completely over it, and he'll call your friend, your coworker, or your brother-in-law and roast their whole year. Book it below: enter the grown-up's name and phone number, and know that the details you type in become the character's material. Adults only. <strong>Rated R:</strong> he swears, he complains nonstop, and he holds nothing back. Not for the easily offended. If a kid picks up, he turns jolly on the spot. If they do not pick up, he tries again, up to 3 attempts before he gives up, and he complains about every single one. The recording of the call is emailed to you, the buyer, never to them.</p>
-<p class="lead-dark"><strong>New: the Secret Santa Message.</strong> Got something somebody needs to hear, but it cannot come from you? Write the message in the booking form below, tick the anonymous box, and the character delivers it live. Something they did, something the whole office knows, something you have been wanting to say for months: Santa says it, and your name never comes up.</p>
+<h1>Santa After Dark: holiday roasts for grown-ups.</h1><p><a class="btn" href="#book">Book an adult comedy call — $5</a></p>
+<p class="lead-dark">Same Santa, zero holiday cheer left. He's overworked, underpaid, sarcastic, and completely over it, and he'll call your friend, your coworker, or your brother-in-law and roast their whole year. Book it below for a consenting adult: enter the grown-up's name and phone number, and know that the details you type in become the character's material. Adults only. <strong>Rated R:</strong> he swears, he complains nonstop, and he holds nothing back. Not for the easily offended. If a kid picks up, he turns jolly on the spot. If they do not pick up, he tries again, up to 3 attempts before he gives up, and he complains about every single one. The recording of the call is emailed to you, the buyer, never to them.</p>
+<p class="lead-dark"><strong>New: the Secret Santa Message.</strong> Got something somebody needs to hear, but it cannot come from you? Write the message in the booking form below, tick the anonymous box, and the character delivers it live. Keep it playful and make sure the recipient agrees to receive an AI-generated, recorded call.</p>
 <div class="grid three">
 <article class="card char-card"><img class="char-img" src="fedup-scene.jpg" alt="Fed-Up Santa on the phone at the North Pole" loading="lazy"/><h3>Fed-Up Santa</h3><p>Centuries on the job, no raise, no vacation, and the elves just unionized. He has complaints about Rudolph, Frosty, and Mrs. Claus too, and he is not shy about sharing them. He's read your friend's whole year and he was not impressed.</p><button class="btn pick-char" type="button" data-character="Fed-Up Santa">Pick Fed-Up Santa</button><button class="btn hear-btn" type="button" data-audio="intro-fedup.mp3">🔊 Hear Fed-Up Santa</button></article>
 <article class="card char-card"><img class="char-img" src="grinch-scene.jpg" alt="The Grinch on the phone in his cave on Mount Crumpit" loading="lazy"/><h3>The Grinch</h3><p>Santa's neighbor on Mount Crumpit, and every bit as foul-mouthed as Fed-Up Santa when he gets going. He is rude, cynical, and gloriously offensive about Christmas itself. He hates the noise, the feasts, and especially the singing, and he will tell you all about it, right up until his heart grows a size or two against his will.</p><button class="btn pick-char" type="button" data-character="The Grinch">Pick the Grinch</button><button class="btn hear-btn" type="button" data-audio="intro-grinch.mp3">🔊 Hear the Grinch</button></article>
@@ -359,6 +363,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 
 <section id="book"><div class="wrap">
 <div class="form-card">
+<h2 id="booking-title">Make their Christmas special</h2><p class="hint">Choose a character, pick a time, then pay securely. Your $5 call includes the recording.</p>
 <form action="https://formsubmit.co/info@ringceptionai.com" id="santa-form" method="POST">
 <input type="hidden" name="_subject" value="New Santa Hotline booking"/>
 <input type="hidden" name="_template" value="table"/>
@@ -428,18 +433,18 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <fieldset>
 <legend>2. Pick your package</legend>
 <label class="choice selected"><input type="radio" name="package" value="One live call - $5" checked/><span><strong>One live call: $5</strong><span>One scheduled call, up to 3 minutes, recording emailed after.</span></span></label>
-<label class="choice" id="weekly-package-choice"><input type="radio" name="package" value="Weekly surprise calls until Christmas Eve - $12"/><span><strong>Weekly surprise calls until Christmas Eve: $12</strong><span>One call a week, every week until Christmas Eve, and the North Pole surprises you: Santa, Jingle, Pip, Rudolph, and Frosty take turns, a different character calling each week. Your child never knows who is on the phone until it rings. A recording of every call is emailed to you. One payment of $12, no subscription.</span></span></label>
+<label class="choice" id="weekly-package-choice"><input type="radio" name="package" value="Weekly surprise calls until Christmas Eve - $12"/><span><strong>Christmas countdown calls: $12</strong><span>Choose up to four call dates before Christmas Eve. A surprise North Pole character calls on each selected date. Recordings included; one payment, no subscription.</span></span></label>
 </fieldset>
 
 <fieldset id="pkg-schedule" style="display:none">
 <legend>Schedule your package calls</legend>
-<p class="hint">Your Weekly surprise calls until Christmas Eve package includes up to 4 calls between now and Christmas Eve. Pick a date and time for each call below, and a surprise character will call at each one. Leave a row blank to skip that call. The dates start out one week apart from the date in the schedule step below, but you can change any of them. If you leave every row blank, we will call once a week at the date and time in the schedule step below.</p>
+<p class="hint">Your Christmas countdown package includes up to 4 calls between now and Christmas Eve. Pick a date and time for each call below, and a surprise character will call at each one. Leave a row blank to skip that call. The dates start out one week apart from the date in the schedule step below, but you can change any of them. If you leave every row blank, we will call once a week at the date and time in the schedule step below.</p>
 <div id="pkg-rows"></div>
 </fieldset>
 
 <fieldset id="video-fieldset">
 <legend>3. Add a personalized video? (optional)</legend>
-<label class="choice"><input type="checkbox" id="video-addon" name="video_addon" value="Personalized video - add $7"/><span><strong id="video-price-label">Personalized video message: add $7</strong><span>The character you picked above records a video talking right to your child by name, with their Christmas wishes and proud moment woven in. It arrives in your email to keep, save, and share with family. <strong id="video-free-note">Free when you book by Dec 7.</strong></span></span></label>
+<label class="choice"><input type="checkbox" id="video-addon" name="video_addon" value="Personalized video - add $7"/><span><strong id="video-price-label">Personalized video message: add $7</strong><span>The character you picked above records a video talking right to your child by name, with their Christmas wishes and proud moment woven in. It arrives in your email to keep, save, and share with family. </span></span></label>
 </fieldset>
 
 <fieldset id="letter-fieldset">
@@ -529,7 +534,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <option value="America/Anchorage">Alaska</option>
 <option value="Pacific/Honolulu">Hawaii</option>
 </select>
-<p class="hint" id="weekly-hint">For the Weekly surprise calls until Christmas Eve package, this is the date of the first call. The calls then come at this same time every week until Christmas Eve.</p>
+<p class="hint" id="weekly-hint">For the Christmas countdown package, choose your first call date here and review the individual package dates below.</p>
 </fieldset>
 
 <fieldset>
@@ -539,9 +544,9 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <p class="hint">If a friend books and names you, your video add-on is free on your next booking.</p>
 </fieldset>
 
-<label class="choice"><input type="checkbox" id="consent" required/><span><strong id="consent-title">I am this child's parent or guardian</strong><span id="consent-text">I will be with my child for the call. I understand the call is recorded and the recording will be emailed to me.</span></span></label>
+<label class="choice"><input type="checkbox" id="consent" name="booking_consent" value="yes" required/><span><strong id="consent-title">I am this child's parent or guardian</strong><span id="consent-text">I will be with my child for the AI-powered call. I consent to recording and understand the recording will be emailed to me. All extra recipients must also consent.</span></span></label>
 
-<button class="btn" id="santa-submit" type="submit">Book it, $5 total, go to payment 🎁</button>
+<button class="btn" id="santa-submit" type="submit">Continue to secure payment — $5</button>
 <p class="trust-line">🔒 Secure payment by Stripe. If we cannot reach them, we try up to 3 times and reschedule free. The recording is emailed to you, the buyer.</p>
 <p class="fineprint" id="santa-fineprint">After this form you will land on our secure Stripe payment page to finish. Your booking is confirmed once payment is complete. If we cannot reach you at call time, we will try up to 3 times, then email you to reschedule free. Calls are answered by a friendly AI character voice from the North Pole hotline, powered by Ringception AI.</p>
 <div class="share-panel" id="share-panel" aria-live="polite">
@@ -566,7 +571,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 </div>
 
 </div></section>
-</main>
+<section class="kids-only white" id="santa-faq"><div class="wrap santa-faq"><h2>Questions parents ask</h2><details><summary>Is this a live conversation?</summary><p>Yes. Your child talks to an AI-powered character that responds in real time, not a prerecorded phone message.</p></details><details><summary>What is included in the $5 call?</summary><p>One scheduled call up to three minutes and an emailed audio recording. Optional video, letter and additional phone numbers cost extra.</p></details><details><summary>What if we miss the call?</summary><p>We try up to three times, then email you to reschedule at no extra cost.</p></details><details><summary>How is my child's information used?</summary><p>Only enter details you are comfortable sharing for the personalized call. A parent or guardian must be present. Read our <a href="privacy.html">privacy policy</a> or <a href="mailto:info@ringceptionai.com">contact us</a> with questions.</p></details></div></section></main>
 <footer><div class="wrap"><div><a aria-label="Ringception AI home" class="footer-brand" href="index.html"><img alt="" height="30" src="logo.png" width="30"/><strong>Ringception AI</strong></a><p>The Santa Hotline is a seasonal treat from Ringception AI, the AI front office engine for small businesses and personal use.</p></div><div><p>Questions? Email <a href="mailto:info@ringceptionai.com">info@ringceptionai.com</a> or call <a href="tel:+12147853805">(214) 785-3805</a>.</p><p><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a></p></div></div></footer>
 <script>
 (function(){
@@ -658,7 +663,549 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     document.getElementById('fs-next').value=url;
     var total=(pkg.indexOf('surprise')!==-1?12:5)+(videoPaid?7:0)+(letterPaid?5:0)+activeExtraCount()*EXTRA_PRICE;
     var submitBtn=document.getElementById('santa-submit');
-    if(submitBtn){submitBtn.textContent='Book it, '+(total%1===0?'$'+total:'$'+total.toFixed(2))+' total, go to payment 🎁';}
+    if(submitBtn){submitBtn.textContent='Continue to secure payment — '+(total%1===0?'}
+    /* Conversion handoff (owner, 2026-12-03): stash the configured total
+       so the booking confirmation page (santa-thanks.html) can fire the
+       Meta Purchase event with the real amount after Stripe sends the
+       buyer back. The thanks page clears it after firing once. */
+    try{ localStorage.setItem('santaBookingTotal',String(total)); localStorage.setItem('santaBookingTotalAt',String(Date.now())); }catch(e){}
+  }
+  function setExtraLine(i,on){
+    var line=document.getElementById('extra-line-'+i);
+    var nm=document.getElementById('extra-name-'+i);
+    var ph=extraPhoneInput(i);
+    if(!line||!ph)return;
+    ph.disabled=!on;if(nm)nm.disabled=!on;
+    line.style.display=on?'':'none';
+  }
+  function activeLineCount(){
+    var n=0;
+    for(var i=1;i<=EXTRA_MAX;i++){
+      var inp=extraPhoneInput(i);
+      if(inp&&!inp.disabled)n++;
+    }
+    return n;
+  }
+  function syncGroupSummary(){
+    var sum=document.getElementById('extra-summary');
+    var btn=document.getElementById('add-extra-btn');
+    var n=activeExtraCount();
+    if(btn){btn.disabled=activeLineCount()>=EXTRA_MAX;}
+    if(!sum)return;
+    sum.textContent=n?('Extra numbers added: '+n+'. That is $'+(n*EXTRA_PRICE).toFixed(2)+' extra, included in the total on the payment page.'):'Each extra number is $2.50. You can add up to 5 extra numbers.';
+  }
+  function syncGroupUI(){
+    syncGroupSummary();
+    syncNext();
+  }
+  (function buildExtraLines(){
+    var wrap=document.getElementById('extra-lines');
+    if(!wrap)return;
+    for(var i=1;i<=EXTRA_MAX;i++){
+      var div=document.createElement('div');
+      div.className='extra-line two';div.id='extra-line-'+i;div.style.display='none';
+      div.innerHTML='<div><label for="extra-name-'+i+'">Extra recipient\u2019s name</label><input id="extra-name-'+i+'" name="extra_name_'+i+'" type="text" disabled/></div>'
+        +'<div><label for="extra-phone-'+i+'">Their phone number</label><input id="extra-phone-'+i+'" name="extra_phone_'+i+'" type="tel" disabled/></div>'
+        +'<button type="button" class="extra-remove" data-remove="'+i+'">Remove this number</button>';
+      wrap.appendChild(div);
+    }
+    wrap.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-remove]'):null;
+      if(b){
+        var i=parseInt(b.getAttribute('data-remove'),10);
+        var nm=document.getElementById('extra-name-'+i);
+        var ph=extraPhoneInput(i);
+        if(nm)nm.value='';if(ph)ph.value='';
+        setExtraLine(i,false);
+        syncGroupUI();
+      }
+    });
+    wrap.addEventListener('input',function(){syncGroupSummary();syncNext();});
+    var addBtn=document.getElementById('add-extra-btn');
+    if(addBtn){addBtn.addEventListener('click',function(){
+      for(var i=1;i<=EXTRA_MAX;i++){
+        var inp=extraPhoneInput(i);
+        if(inp&&inp.disabled){setExtraLine(i,true);inp.focus();break;}
+      }
+      syncGroupUI();
+    });}
+  })();
+  document.getElementById('p-email').addEventListener('input',syncNext);
+  var vaEl=document.getElementById('video-addon');if(vaEl){vaEl.addEventListener('change',syncNext);}
+  var laEl=document.getElementById('letter-addon');if(laEl){laEl.addEventListener('change',syncNext);}
+  document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',syncNext);});
+  document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',function(){syncGroupUI();});});
+  document.getElementById('santa-form').addEventListener('submit',syncNext);
+  /* Share panel: a bonus revealed on submit. It never calls
+     preventDefault and is wrapped in try/catch, so the form still
+     submits to FormSubmit and redirects to the Stripe link exactly
+     as before even if anything here fails. */
+  document.getElementById('santa-form').addEventListener('submit',function(){
+    /* Do not announce a booking before Stripe confirms payment. */
+  });
+  syncGroupUI();
+  var PKG_TIMES=[];
+  for(var ph=7;ph<=22;ph++){['00','30'].forEach(function(pm){if(ph===22&&pm==='30')return;var hr=((ph+11)%12)+1;var ap=ph<12?'AM':'PM';PKG_TIMES.push(hr+':'+pm+' '+ap);});}
+  function pkgRowDate(i){return document.getElementById('pkg-date-'+i);}
+  function pkgRowTime(i){return document.getElementById('pkg-time-'+i);}
+  function buildPkgRows(){
+    var wrap=document.getElementById('pkg-rows');
+    if(!wrap)return;
+    for(var i=1;i<=4;i++){
+      var div=document.createElement('div');
+      div.className='two';
+      var opts=PKG_TIMES.map(function(t){return '<option value="'+t+'"'+(t==='6:00 PM'?' selected':'')+'>'+t+'</option>';}).join('');
+      div.innerHTML='<div><label for="pkg-date-'+i+'">Call '+i+' date</label><input id="pkg-date-'+i+'" name="pkg_call_'+i+'_date" type="date" min="'+iso(new Date())+'" max="2026-12-24"/></div>'
+        +'<div><label for="pkg-time-'+i+'">Call '+i+' time</label><select id="pkg-time-'+i+'" name="pkg_call_'+i+'_time">'+opts+'</select></div>';
+      wrap.appendChild(div);
+    }
+  }
+  function refreshPkgDefaults(){
+    var base=document.getElementById('call-date').value;
+    var tm=document.getElementById('call-time').value;
+    if(!base)return;
+    for(var i=1;i<=4;i++){
+      var d=pkgRowDate(i);if(!d)continue;
+      if(d.value&&!d.dataset.auto)continue;
+      var dt=new Date(base+'T12:00:00');dt.setDate(dt.getDate()+7*(i-1));
+      var s=iso(dt);
+      if(s>'2026-12-24'){d.value='';d.dataset.auto='';continue;}
+      d.value=s;d.dataset.auto='1';
+      var t=pkgRowTime(i);if(t)t.value=tm;
+    }
+  }
+  function syncPkgSchedule(){
+    var fs=document.getElementById('pkg-schedule');
+    if(!fs)return;
+    var weekly=pkgValue().indexOf('surprise')!==-1;
+    fs.style.display=weekly?'':'none';
+    if(weekly)refreshPkgDefaults();
+  }
+  buildPkgRows();
+  document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',syncPkgSchedule);});
+  var cdEl=document.getElementById('call-date');if(cdEl){cdEl.addEventListener('change',function(){if(pkgValue().indexOf('surprise')!==-1)refreshPkgDefaults();});}
+  var ctEl=document.getElementById('call-time');if(ctEl){ctEl.addEventListener('change',function(){if(pkgValue().indexOf('surprise')!==-1)refreshPkgDefaults();});}
+  var pkgWrap=document.getElementById('pkg-rows');
+  if(pkgWrap){pkgWrap.addEventListener('change',function(e){
+    var id=e.target&&e.target.id?e.target.id:'';
+    var m=id.match(/^pkg-(?:date|time)-(\d)$/);
+    if(m){var d=pkgRowDate(parseInt(m[1],10));if(d)d.dataset.auto='';}
+  });}
+  syncPkgSchedule();
+  var dateInput=document.getElementById('call-date');
+  var today=new Date();var max=new Date('2026-12-24T12:00:00');
+  function iso(d){return d.toISOString().slice(0,10);}
+  dateInput.min=iso(today);dateInput.max=iso(max);dateInput.value=iso(today);
+  /* Schedule defaults (2026-11-29): preselect the visitor time zone with
+     Intl, block past times when the chosen date is today in that zone, and
+     roll the default date to tomorrow when no slots remain today. */
+  var timeSel=document.getElementById('call-time');
+  var tzSel=document.getElementById('tz');
+  try{
+    var detectedZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if(tzSel&&detectedZone){
+      for(var zi=0;zi<tzSel.options.length;zi++){
+        if(tzSel.options[zi].value===detectedZone){tzSel.selectedIndex=zi;break;}
+      }
+    }
+  }catch(e){}
+  function tzParts(tz,fields){
+    try{
+      var opts={timeZone:tz};for(var k in fields)opts[k]=fields[k];
+      var parts=new Intl.DateTimeFormat('en-US',opts).formatToParts(new Date());
+      var out={};
+      parts.forEach(function(p){out[p.type]=p.value;});
+      return out;
+    }catch(e){return null;}
+  }
+  function todayInTz(tz){
+    var p=tzParts(tz,{year:'numeric',month:'2-digit',day:'2-digit'});
+    if(!p)return iso(new Date());
+    return p.year+'-'+p.month+'-'+p.day;
+  }
+  function nowMinutesInTz(tz){
+    var p=tzParts(tz,{hour:'2-digit',minute:'2-digit',hour12:false});
+    if(!p){var n=new Date();return n.getHours()*60+n.getMinutes();}
+    return (parseInt(p.hour,10)%24)*60+parseInt(p.minute,10);
+  }
+  function timeToMinutes(t){
+    var m=/^(\d+):(\d+) (AM|PM)$/.exec(t);if(!m)return -1;
+    var h=parseInt(m[1],10)%12;if(m[3]==='PM')h+=12;
+    return h*60+parseInt(m[2],10);
+  }
+  function syncSchedule(){
+    if(!timeSel)return;
+    var tz=tzSel?tzSel.value:'America/Chicago';
+    var todayStr=todayInTz(tz);
+    dateInput.min=todayStr;
+    if(dateInput.value<todayStr)dateInput.value=todayStr;
+    var isToday=dateInput.value===todayStr;
+    var nowMin=nowMinutesInTz(tz);
+    var firstOk=null;
+    for(var i=0;i<timeSel.options.length;i++){
+      var o=timeSel.options[i];
+      var past=isToday&&timeToMinutes(o.value)<=nowMin;
+      o.disabled=past;
+      if(!past&&firstOk===null)firstOk=o.value;
+    }
+    if(isToday&&timeSel.selectedIndex>=0&&timeSel.options[timeSel.selectedIndex].disabled){
+      if(firstOk){timeSel.value=firstOk;}
+      else{
+        var dp=todayStr.split('-');
+        var next=new Date(Date.UTC(parseInt(dp[0],10),parseInt(dp[1],10)-1,parseInt(dp[2],10)+1));
+        dateInput.value=iso(next);
+        for(var j=0;j<timeSel.options.length;j++)timeSel.options[j].disabled=false;
+      }
+    }
+  }
+  dateInput.addEventListener('change',syncSchedule);
+  if(tzSel)tzSel.addEventListener('change',syncSchedule);
+  syncSchedule();
+})();
+</script>
+
+<script>
+(function(){
+  var player = new Audio(); var current = null;
+  function reset(){ document.querySelectorAll('.hear-btn').forEach(function(b){ b.textContent = b.dataset.label; }); }
+  document.querySelectorAll('.hear-btn').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
+    btn.addEventListener('click', function(){
+      if(current === btn && !player.paused){ player.pause(); player.currentTime = 0; current = null; reset(); return; }
+      player.src = btn.dataset.audio; player.play(); current = btn; reset(); btn.textContent = '⏸ Stop';
+    });
+  });
+  player.addEventListener('ended', function(){ current = null; reset(); });
+})();
+</script>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.mode-btn');
+  var bar = document.querySelector('.mode-bar');
+  var hero = document.querySelector('section.hero');
+  var adultsGrid = document.querySelector('section.adults-only .grid');
+  function placeBar(mode){
+    if(!bar) return;
+    if(mode === 'adults'){
+      if(adultsGrid && adultsGrid.parentNode) adultsGrid.parentNode.insertBefore(bar, adultsGrid);
+    } else if(hero && hero.parentNode){
+      hero.parentNode.insertBefore(bar, hero.nextSibling);
+    }
+  }
+  /* Grown-ups view reorder (owner, 2026-12-02): in adults mode the sample
+     call block sits below the grown-ups section, so the adult characters
+     come first. Kids mode keeps the sample block in its original spot,
+     right under the price strip. Same move-the-node pattern as placeBar. */
+  var sampleZone = document.querySelector('section.sample-zone');
+  var bookSection = document.getElementById('book');
+  var priceStrip = document.querySelector('.price-strip');
+  function placeSample(mode){
+    if(!sampleZone || !sampleZone.parentNode) return;
+    if(mode === 'adults'){
+      if(bookSection && bookSection.parentNode) bookSection.parentNode.insertBefore(sampleZone, bookSection);
+    } else {
+      if(bookSection && bookSection.parentNode) bookSection.parentNode.insertBefore(sampleZone, bookSection.nextSibling);
+    }
+  }
+  var sampleBody = document.getElementById('sample-body');
+  var sampleBodyKids = sampleBody ? sampleBody.textContent : '';
+  function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
+  function syncForm(mode){
+    var adult = mode === 'adults';
+    setText('buyer-legend', adult ? '3. About you (the buyer)' : '4. About you (the parent)');
+    setText('phone-label', adult ? "Adult's phone number" : 'Your phone number');
+    setText('phone-hint', adult ? 'The character calls this number. The recording is emailed to you, the buyer, at the email above.' : 'The character calls this number. Please be with your child when it rings.');
+    setText('recipient-legend', adult ? '4. About the adult receiving the call' : '5. About your child');
+    setText('schedule-legend', adult ? '5. When should they call?' : '6. When should they call?');
+    setText('recipient-name-label', adult ? "Adult's name" : "Child's first name");
+    var nameInput = document.getElementById('c-name');
+    if(nameInput) nameInput.name = adult ? 'adult_name' : 'child_name';
+    var ageWrap = document.getElementById('recipient-age-wrap');
+    if(ageWrap) ageWrap.style.display = adult ? 'none' : '';
+    var ageInput = document.getElementById('c-age');
+    if(ageInput) ageInput.disabled = adult;
+    setText('wishes-label', adult ? 'What should the character know about them? (optional)' : 'What do they want for Christmas? (optional)');
+    var wish = document.getElementById('c-wish');
+    if(wish) wish.placeholder = adult ? 'Optional, but it makes the roast: a promotion, a fantasy football disaster, an embarrassing story, a long-running joke...' : 'Optional, but it makes the call: a bike, a puppy coloring book, a telescope...';
+    setText('recipient-hint', adult ? "This becomes the character's material for the call." : 'This is the magic part. The character will mention it like they have been watching all year.');
+    setText('consent-title', adult ? 'I confirm the recipient is an adult and has agreed to this call' : "I am this child's parent or guardian");
+    setText('consent-text', adult ? 'They are 18 or older and have agreed to receive an AI-powered call and to its recording being shared with me. All extra recipients must also consent.' : 'I will be with my child for the AI-powered call. I consent to recording and understand the recording will be emailed to me. All extra recipients must also consent.');
+    var videoFs = document.getElementById('video-fieldset');
+    if(videoFs) videoFs.style.display = adult ? 'none' : '';
+    var va = document.getElementById('video-addon');
+    if(va){
+      if(adult && va.checked){ va.checked = false; va.dispatchEvent(new Event('change', {bubbles:true})); }
+      va.disabled = adult;
+    }
+    var weeklyHint = document.getElementById('weekly-hint');
+    if(weeklyHint) weeklyHint.style.display = adult ? 'none' : '';
+    setText('proud-label', adult ? 'What should Santa say? (the message the character delivers for you)' : 'One thing they did well this year, or a fun detail');
+    var proud = document.getElementById('c-proud');
+    if(proud) proud.placeholder = adult ? "Write it in your words: the thing they need to hear, the thank-you, the office secret, the dirt for the roast..." : 'Learned to ride without training wheels, helps her little brother, loves dinosaurs, has a dog named Biscuit...';
+    var weekly = document.getElementById('weekly-package-choice');
+    var weeklyRadio = weekly ? weekly.querySelector('input[name="package"]') : null;
+    if(weekly) weekly.style.display = adult ? 'none' : '';
+    if(weeklyRadio){
+      weeklyRadio.disabled = adult;
+      if(adult && weeklyRadio.checked){
+        var single = document.querySelector('input[name="package"][value="One live call - $5"]');
+        if(single){ single.checked = true; single.dispatchEvent(new Event('change', {bubbles:true})); }
+      }
+    }
+    /* Sample call box (owner, 2026-12-02): grown-ups mode gets adult
+       wording with no mention of children, and the sample dropdown lists
+       the adult characters. Kids mode restores the original sample copy
+       and the kids character list, word for word. */
+    if(sampleBody){
+      sampleBody.textContent = adult ? 'Not sure yet? Pick a character, put in your number, and they will call you in the next few minutes with a short free sample call, live and in character. No card and no booking. Just hear exactly what your coworker, your brother, or your Secret Santa target would hear when the phone rings and it is really them, calling by name.' : sampleBodyKids;
+    }
+    var sampleSel = document.querySelector('select[name="sample_character"]');
+    if(sampleSel){
+      var sampleOpts = adult ? [['Fed-Up Santa','Fed-Up Santa'],['The Grinch','The Grinch'],['Drunk Santa','Drunk Santa'],['New York Santa','New York Santa'],['Trump Santa','Trump Santa']] : [['Santa Claus','Santa Claus'],['Jingle the Elf','Jingle the Elf'],['Pip the Junior Helper Elf','Pip the Elf'],['Rudolph','Rudolph'],['Frosty the Snowman','Frosty the Snowman'],['The Reindeer Gang','The Reindeer Gang']];
+      var sampleCur = sampleSel.value;
+      sampleSel.innerHTML = '';
+      sampleOpts.forEach(function(o){
+        var opt = document.createElement('option');
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sampleSel.appendChild(opt);
+      });
+      var sampleHas = false;
+      for(var si = 0; si < sampleSel.options.length; si++){ if(sampleSel.options[si].value === sampleCur){ sampleHas = true; break; } }
+      sampleSel.value = sampleHas ? sampleCur : sampleOpts[0][0];
+    }
+  }
+  function setMode(mode){
+    document.body.setAttribute('data-mode', mode);
+    placeBar(mode);
+    placeSample(mode);
+    syncForm(mode);
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-mode') === mode); });
+    var fed = document.querySelector('input[name="character"][value="Fed-Up Santa"]');
+    if(mode === 'adults' && fed && !fed.checked){ fed.checked = true; fed.dispatchEvent(new Event('change', {bubbles:true})); }
+    var grinch = document.querySelector('input[name="character"][value="The Grinch"]');
+    var drunk = document.querySelector('input[name="character"][value="Drunk Santa"]');
+    var newyork = document.querySelector('input[name="character"][value="New York Santa"]');
+    var trump = document.querySelector('input[name="character"][value="Trump Santa"]');
+    if(mode === 'kids' && ((fed && fed.checked) || (grinch && grinch.checked) || (drunk && drunk.checked) || (newyork && newyork.checked) || (trump && trump.checked))){
+      var santa = document.querySelector('input[name="character"][value="Santa Claus"]');
+      if(santa){ santa.checked = true; santa.dispatchEvent(new Event('change', {bubbles:true})); }
+    }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ var u=new URL(location.href); if(b.getAttribute('data-set-mode')==='adults'){u.searchParams.set('audience','adults');}else{u.searchParams.delete('audience');}u.hash='';location.href=u.href; }); });
+  var initialMode = new URLSearchParams(location.search).get('audience') === 'adults' ? 'adults' : 'kids';
+  setMode(initialMode);
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('share-btn');
+  var menu=document.getElementById('share-menu');
+  var copy=document.getElementById('copy-share-link');
+  var status=document.getElementById('share-status');
+  if(!btn||!menu)return;
+  var pageUrl='https://www.ringceptionai.com/santa.html'+(document.body.dataset.mode==='adults'?'?audience=adults':'');
+  var shareData={title:'Santa Hotline | Ringception AI',text:'Book a live call from Santa and friends at the Santa Hotline',url:pageUrl};
+  function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false');}
+  function open(){menu.hidden=false;btn.setAttribute('aria-expanded','true');}
+  btn.addEventListener('click',function(event){
+    event.stopPropagation();
+    if(navigator.share){navigator.share(shareData).catch(function(){});return;}
+    if(menu.hidden){open();}else{close();}
+  });
+  menu.addEventListener('click',function(event){event.stopPropagation();});
+  document.addEventListener('click',function(){if(!menu.hidden)close();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')close();});
+  if(copy){copy.addEventListener('click',function(){
+    function done(){status.textContent='Link copied.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pageUrl).then(done).catch(function(){status.textContent=pageUrl;});}
+    else{status.textContent=pageUrl;}
+  });}
+})();
+</script>
+
+<div class="sticky-book hide" id="sticky-book"><span class="kids-only">A Christmas memory · $5</span><span class="adults-only">Adult comedy call · $5</span><a class="btn" href="#book">Book now</a></div>
+<script>
+(function(){
+  var bar=document.getElementById('sticky-book');
+  var target=document.getElementById('book');
+  if(!bar)return;
+  bar.classList.remove('hide');
+  if(!target||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){bar.classList.toggle('hide',en.isIntersecting);});
+  },{threshold:0.05});
+  io.observe(target);
+})();
+</script>
+<script>
+/* Promo countdown (2026-11-29): one timer, two targets. Through Dec 7,
+   2026, 11:59 PM CT it counts down the free video window. After that it
+   rolls over and counts down to the Dec 24, 2026, 11:59 PM CT booking
+   close, paired with the plain booking-closes line, and the free video
+   note in the form goes away. After Dec 24 the timer hides itself. */
+(function(){
+  var line=document.getElementById('promo-line');
+  var cd=document.getElementById('promo-countdown');
+  var dl=document.getElementById('offer-deadline');
+  var vn=document.getElementById('video-free-note');
+  var vpl=document.getElementById('video-price-label');
+  if(!cd)return;
+  var PROMO_END=new Date('2026-12-07T23:59:59-06:00').getTime();
+  var SEASON_END=new Date('2026-12-24T23:59:59-06:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function render(){
+    var now=Date.now();
+    var target;
+    if(now<=PROMO_END){
+      if(vpl)vpl.textContent='Personalized video message: FREE through Dec 7 (a $7 value)';
+      target=PROMO_END;
+    }else{
+      if(vpl)vpl.textContent='Personalized video message: add $7';
+      if(line)line.innerHTML='<strong>Booking closes December 24 at 11:59 PM Central.</strong>';
+      if(dl)dl.style.display='none';
+      if(vn)vn.style.display='none';
+      if(now>SEASON_END){cd.style.display='none';if(line)line.textContent='The 2026 season has ended.';return;}
+      target=SEASON_END;
+    }
+    var diff=Math.max(0,target-now);
+    var d=Math.floor(diff/86400000);
+    var h=Math.floor(diff%86400000/3600000);
+    var m=Math.floor(diff%3600000/60000);
+    var s=Math.floor(diff%60000/1000);
+    cd.textContent=d+'d '+pad(h)+'h '+pad(m)+'m '+pad(s)+'s left';
+  }
+  render();
+  setInterval(render,1000);
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('sample-form');
+  if(!form) return;
+  function digits(v){return (v||'').replace(/\D/g,'');}
+  function loadUsed(){
+    try{ return JSON.parse(localStorage.getItem('santaSampleNumbers')||'[]'); }catch(e){ return []; }
+  }
+  function saveUsed(u){
+    try{ localStorage.setItem('santaSampleNumbers',JSON.stringify(u)); }catch(e){}
+  }
+  var ok=document.getElementById('sample-ok');
+  var already=document.getElementById('sample-already');
+  var err=document.getElementById('sample-error');
+  // FormSubmit returns the visitor to santa.html?sample=sent#free-sample
+  // after a sample request posts. Show the success message and record the
+  // number left pending at submit time in the one-per-number guard.
+  if(new URLSearchParams(window.location.search).get('sample')==='sent'){
+    var pending='';
+    try{ pending=localStorage.getItem('santaSamplePending')||''; }catch(e){}
+    if(pending){
+      var usedNow=loadUsed();
+      if(usedNow.indexOf(pending)<0){ usedNow.push(pending); saveUsed(usedNow); }
+      try{ localStorage.removeItem('santaSamplePending'); }catch(e){}
+    }
+    if(ok){ ok.classList.add('show'); ok.scrollIntoView({block:'center'}); }
+    /* Conversion events (owner, 2026-12-03): the sample=sent return is
+       the confirmed success point of the sample request, so the Meta
+       Lead and the GA4 sample_request event fire here, once, and never
+       on a click or a failed or blocked submit. The character picked is
+       stashed at submit time and read back here, then cleared. */
+    var sampleChar='';
+    try{ sampleChar=localStorage.getItem('santaSampleCharacter')||''; localStorage.removeItem('santaSampleCharacter'); }catch(e){}
+    if(typeof fbq === 'function'){ fbq('track', 'Lead', {content_name: 'Santa free sample'}); }
+    if(typeof gtag === 'function'){
+      var sampleParams={};
+      if(sampleChar){ sampleParams.character=sampleChar; }
+      gtag('event', 'sample_request', sampleParams);
+    }
+  }
+  form.addEventListener('submit',function(ev){
+    var phone=digits(form.querySelector('[name="sample_phone"]').value);
+    var used=loadUsed();
+    ok.classList.remove('show'); already.classList.remove('show');
+    if(err) err.classList.remove('show');
+    // Phone length check (2026-12-04): a valid number is exactly 10
+    // digits, or 11 digits starting with 1. Anything else (including a
+    // 9-digit number) never reaches FormSubmit, so it cannot return as
+    // sample=sent, fire the conversion events, or be rejected later by
+    // the sample worker as bad_phone with no call placed.
+    var validPhone=(phone.length===10)||(phone.length===11&&phone.charAt(0)==='1');
+    if(!validPhone){
+      ev.preventDefault();
+      if(err){ err.classList.add('show'); err.scrollIntoView({block:'center'}); }
+      return;
+    }
+    if(phone && used.indexOf(phone)>=0){
+      ev.preventDefault();
+      already.classList.add('show');
+      already.scrollIntoView({block:'center'});
+      return;
+    }
+    // Not blocked: stash the number as pending and let the form post the
+    // classic way to FormSubmit, the same proven path as the booking form.
+    if(phone){ try{ localStorage.setItem('santaSamplePending',phone); }catch(e){} }
+    var charSel=form.querySelector('[name="sample_character"]');
+    if(charSel){ try{ localStorage.setItem('santaSampleCharacter',charSel.value); }catch(e){} }
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('santa-form');if(!f)return;
+  var char=f.querySelector('input[name="character"]').closest('fieldset');
+  var pkg=f.querySelector('input[name="package"]').closest('fieldset');
+  var buyer=document.getElementById('buyer-legend').parentNode;
+  var recipient=document.getElementById('recipient-legend').parentNode;
+  var sched=document.getElementById('schedule-legend').parentNode;
+  var referral=document.getElementById('who-sent').closest('fieldset');
+  var from=document.getElementById('call-from-fields');
+  var packageSchedule=document.getElementById('pkg-schedule');
+  var submit=document.getElementById('santa-submit');
+  var consent=document.getElementById('consent').closest('label');
+  var progress=document.createElement('ol');progress.className='booking-progress';
+  var panels=['Personalize','Schedule','Payment'].map(function(label,i){
+    var item=document.createElement('li');item.textContent=(i+1)+'. '+label;progress.appendChild(item);
+    var panel=document.createElement('div');panel.className='booking-step';panel.setAttribute('aria-label',label);return panel;
+  });
+  f.insertBefore(progress,char);panels.forEach(function(panel){f.insertBefore(panel,char);});
+  panels[0].append(char,from,recipient);panels[1].append(pkg,sched,packageSchedule);
+  var addons=document.createElement('details');addons.className='booking-addons';
+  var summary=document.createElement('summary');summary.textContent='Optional extras: video, letter, group calls or referral';addons.append(summary);
+  ['video-fieldset','letter-fieldset','group-fieldset'].forEach(function(id){addons.append(document.getElementById(id));});addons.append(referral);
+  panels[2].append(buyer,addons,consent);
+  [char,pkg,recipient,buyer,sched].forEach(function(fs){var l=fs.querySelector('legend');if(l)l.textContent=l.textContent.replace(/^\d+\.\s*/,'');});
+  var total=document.createElement('p');total.className='booking-total';total.setAttribute('aria-live','polite');f.insertBefore(total,submit);
+  var actions=document.createElement('div');actions.className='booking-actions';
+  var back=document.createElement('button');back.type='button';back.className='btn back';back.textContent='Back';
+  var next=document.createElement('button');next.type='button';next.className='btn';next.textContent='Continue';
+  f.insertBefore(actions,submit);actions.append(back,next,submit);
+  var step=0,started=false;
+  function track(name,params){if(typeof gtag==='function')gtag('event',name,params||{});}
+  function updateTotal(){total.textContent=submit.textContent.replace('Continue to secure payment — ','Order total: ');}
+  new MutationObserver(updateTotal).observe(submit,{childList:true,subtree:true,characterData:true});updateTotal();
+  function show(i,focus){step=i;panels.forEach(function(p,n){p.hidden=n!==i;});
+    Array.from(progress.children).forEach(function(li,n){if(n===i)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current');});
+    back.hidden=i===0;next.hidden=i===2;submit.hidden=i!==2;next.textContent=i===0?'Continue to scheduling':'Continue to payment';
+    if(focus){document.getElementById('book').scrollIntoView({block:'start'});var el=panels[i].querySelector('legend');if(el){el.tabIndex=-1;el.focus({preventScroll:true});}}
+  }
+  function validate(i){var fields=Array.from(panels[i].querySelectorAll('input,select,textarea'));for(var n=0;n<fields.length;n++){var el=fields[n];if(el.willValidate&&!el.checkValidity()){var detail=el.closest('details');if(detail)detail.open=true;el.reportValidity();return false;}}return true;}
+  function advance(){if(!validate(step))return;if(!started){started=true;track('santa_booking_started',{audience:document.body.dataset.mode});}track('santa_booking_step',{step_number:step+1});show(Math.min(step+1,2),true);}
+  next.addEventListener('click',advance);back.addEventListener('click',function(){show(Math.max(step-1,0),true);});
+  f.addEventListener('keydown',function(e){if(e.key==='Enter'&&step!==2&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='radio'){e.preventDefault();advance();}});
+  f.addEventListener('invalid',function(e){var i=panels.findIndex(function(p){return p.contains(e.target);});if(i>=0&&i!==step)show(i,false);var detail=e.target.closest('details');if(detail)detail.open=true;},true);
+  f.addEventListener('submit',function(e){if(step!==2){e.preventDefault();e.stopImmediatePropagation();advance();}},true);
+  document.querySelectorAll('.pick-char').forEach(function(b){b.addEventListener('click',function(){show(0,false);});});
+  if(document.body.dataset.mode==='adults'){document.getElementById('booking-title').textContent='Personalize your holiday roast';}
+  show(0,false);
+  document.querySelectorAll('.hear-btn').forEach(function(b){b.addEventListener('click',function(){track('santa_audio_preview',{audience:document.body.dataset.mode});});});
+})();
+</script>
+</body>
+</html>
++total:'}
     /* Conversion handoff (owner, 2026-12-03): stash the configured total
        so the booking confirmation page (santa-thanks.html) can fire the
        Meta Purchase event with the real amount after Stripe sends the
@@ -924,8 +1471,8 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     var wish = document.getElementById('c-wish');
     if(wish) wish.placeholder = adult ? 'Optional, but it makes the roast: a promotion, a fantasy football disaster, an embarrassing story, a long-running joke...' : 'Optional, but it makes the call: a bike, a puppy coloring book, a telescope...';
     setText('recipient-hint', adult ? "This becomes the character's material for the call." : 'This is the magic part. The character will mention it like they have been watching all year.');
-    setText('consent-title', adult ? 'I confirm the person receiving this call is an adult' : "I am this child's parent or guardian");
-    setText('consent-text', adult ? 'They are 18 or older. I understand the call is recorded and the recording will be emailed to me, the buyer.' : 'I will be with my child for the call. I understand the call is recorded and the recording will be emailed to me.');
+    setText('consent-title', adult ? 'I confirm the recipient is an adult and has agreed to this call' : "I am this child's parent or guardian");
+    setText('consent-text', adult ? 'They are 18 or older and have agreed to receive an AI-powered call and to its recording being shared with me. All extra recipients must also consent.' : 'I will be with my child for the AI-powered call. I consent to recording and understand the recording will be emailed to me. All extra recipients must also consent.');
     var videoFs = document.getElementById('video-fieldset');
     if(videoFs) videoFs.style.display = adult ? 'none' : '';
     var va = document.getElementById('video-addon');
@@ -1023,7 +1570,7 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 })();
 </script>
 
-<div class="sticky-book hide" id="sticky-book"><span>Hear Santa live, free</span><a class="btn" href="#free-sample">Free sample</a></div>
+<div class="sticky-book hide" id="sticky-book"><span class="kids-only">A Christmas memory · $5</span><span class="adults-only">Adult comedy call · $5</span><a class="btn" href="#book">Book now</a></div>
 <script>
 (function(){
   var bar=document.getElementById('sticky-book');
@@ -1061,7 +1608,500 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
       target=PROMO_END;
     }else{
       if(vpl)vpl.textContent='Personalized video message: add $7';
-      if(line)line.innerHTML='<strong>Booking closes Dec 24. Christmas Eve slots go first.</strong>';
+      if(line)line.innerHTML='<strong>Booking closes December 24 at 11:59 PM Central.</strong>';
+      if(dl)dl.style.display='none';
+      if(vn)vn.style.display='none';
+      if(now>SEASON_END){cd.style.display='none';return;}
+      target=SEASON_END;
+    }
+    var diff=Math.max(0,target-now);
+    var d=Math.floor(diff/86400000);
+    var h=Math.floor(diff%86400000/3600000);
+    var m=Math.floor(diff%3600000/60000);
+    var s=Math.floor(diff%60000/1000);
+    cd.textContent=d+'d '+pad(h)+'h '+pad(m)+'m '+pad(s)+'s left';
+  }
+  render();
+  setInterval(render,1000);
+})();
+</script>
+
+<script>
+(function(){
+  var form=document.getElementById('sample-form');
+  if(!form) return;
+  function digits(v){return (v||'').replace(/\D/g,'');}
+  function loadUsed(){
+    try{ return JSON.parse(localStorage.getItem('santaSampleNumbers')||'[]'); }catch(e){ return []; }
+  }
+  function saveUsed(u){
+    try{ localStorage.setItem('santaSampleNumbers',JSON.stringify(u)); }catch(e){}
+  }
+  var ok=document.getElementById('sample-ok');
+  var already=document.getElementById('sample-already');
+  var err=document.getElementById('sample-error');
+  // FormSubmit returns the visitor to santa.html?sample=sent#free-sample
+  // after a sample request posts. Show the success message and record the
+  // number left pending at submit time in the one-per-number guard.
+  if(new URLSearchParams(window.location.search).get('sample')==='sent'){
+    var pending='';
+    try{ pending=localStorage.getItem('santaSamplePending')||''; }catch(e){}
+    if(pending){
+      var usedNow=loadUsed();
+      if(usedNow.indexOf(pending)<0){ usedNow.push(pending); saveUsed(usedNow); }
+      try{ localStorage.removeItem('santaSamplePending'); }catch(e){}
+    }
+    if(ok){ ok.classList.add('show'); ok.scrollIntoView({block:'center'}); }
+    /* Conversion events (owner, 2026-12-03): the sample=sent return is
+       the confirmed success point of the sample request, so the Meta
+       Lead and the GA4 sample_request event fire here, once, and never
+       on a click or a failed or blocked submit. The character picked is
+       stashed at submit time and read back here, then cleared. */
+    var sampleChar='';
+    try{ sampleChar=localStorage.getItem('santaSampleCharacter')||''; localStorage.removeItem('santaSampleCharacter'); }catch(e){}
+    if(typeof fbq === 'function'){ fbq('track', 'Lead', {content_name: 'Santa free sample'}); }
+    if(typeof gtag === 'function'){
+      var sampleParams={};
+      if(sampleChar){ sampleParams.character=sampleChar; }
+      gtag('event', 'sample_request', sampleParams);
+    }
+  }
+  form.addEventListener('submit',function(ev){
+    var phone=digits(form.querySelector('[name="sample_phone"]').value);
+    var used=loadUsed();
+    ok.classList.remove('show'); already.classList.remove('show');
+    if(err) err.classList.remove('show');
+    // Phone length check (2026-12-04): a valid number is exactly 10
+    // digits, or 11 digits starting with 1. Anything else (including a
+    // 9-digit number) never reaches FormSubmit, so it cannot return as
+    // sample=sent, fire the conversion events, or be rejected later by
+    // the sample worker as bad_phone with no call placed.
+    var validPhone=(phone.length===10)||(phone.length===11&&phone.charAt(0)==='1');
+    if(!validPhone){
+      ev.preventDefault();
+      if(err){ err.classList.add('show'); err.scrollIntoView({block:'center'}); }
+      return;
+    }
+    if(phone && used.indexOf(phone)>=0){
+      ev.preventDefault();
+      already.classList.add('show');
+      already.scrollIntoView({block:'center'});
+      return;
+    }
+    // Not blocked: stash the number as pending and let the form post the
+    // classic way to FormSubmit, the same proven path as the booking form.
+    if(phone){ try{ localStorage.setItem('santaSamplePending',phone); }catch(e){} }
+    var charSel=form.querySelector('[name="sample_character"]');
+    if(charSel){ try{ localStorage.setItem('santaSampleCharacter',charSel.value); }catch(e){} }
+  });
+})();
+</script>
+</body>
+</html>
++total.toFixed(2));}
+    /* Conversion handoff (owner, 2026-12-03): stash the configured total
+       so the booking confirmation page (santa-thanks.html) can fire the
+       Meta Purchase event with the real amount after Stripe sends the
+       buyer back. The thanks page clears it after firing once. */
+    try{ localStorage.setItem('santaBookingTotal',String(total)); localStorage.setItem('santaBookingTotalAt',String(Date.now())); }catch(e){}
+  }
+  function setExtraLine(i,on){
+    var line=document.getElementById('extra-line-'+i);
+    var nm=document.getElementById('extra-name-'+i);
+    var ph=extraPhoneInput(i);
+    if(!line||!ph)return;
+    ph.disabled=!on;if(nm)nm.disabled=!on;
+    line.style.display=on?'':'none';
+  }
+  function activeLineCount(){
+    var n=0;
+    for(var i=1;i<=EXTRA_MAX;i++){
+      var inp=extraPhoneInput(i);
+      if(inp&&!inp.disabled)n++;
+    }
+    return n;
+  }
+  function syncGroupSummary(){
+    var sum=document.getElementById('extra-summary');
+    var btn=document.getElementById('add-extra-btn');
+    var n=activeExtraCount();
+    if(btn){btn.disabled=activeLineCount()>=EXTRA_MAX;}
+    if(!sum)return;
+    sum.textContent=n?('Extra numbers added: '+n+'. That is $'+(n*EXTRA_PRICE).toFixed(2)+' extra, included in the total on the payment page.'):'Each extra number is $2.50. You can add up to 5 extra numbers.';
+  }
+  function syncGroupUI(){
+    syncGroupSummary();
+    syncNext();
+  }
+  (function buildExtraLines(){
+    var wrap=document.getElementById('extra-lines');
+    if(!wrap)return;
+    for(var i=1;i<=EXTRA_MAX;i++){
+      var div=document.createElement('div');
+      div.className='extra-line two';div.id='extra-line-'+i;div.style.display='none';
+      div.innerHTML='<div><label for="extra-name-'+i+'">Extra recipient\u2019s name</label><input id="extra-name-'+i+'" name="extra_name_'+i+'" type="text" disabled/></div>'
+        +'<div><label for="extra-phone-'+i+'">Their phone number</label><input id="extra-phone-'+i+'" name="extra_phone_'+i+'" type="tel" disabled/></div>'
+        +'<button type="button" class="extra-remove" data-remove="'+i+'">Remove this number</button>';
+      wrap.appendChild(div);
+    }
+    wrap.addEventListener('click',function(e){
+      var b=e.target.closest?e.target.closest('[data-remove]'):null;
+      if(b){
+        var i=parseInt(b.getAttribute('data-remove'),10);
+        var nm=document.getElementById('extra-name-'+i);
+        var ph=extraPhoneInput(i);
+        if(nm)nm.value='';if(ph)ph.value='';
+        setExtraLine(i,false);
+        syncGroupUI();
+      }
+    });
+    wrap.addEventListener('input',function(){syncGroupSummary();syncNext();});
+    var addBtn=document.getElementById('add-extra-btn');
+    if(addBtn){addBtn.addEventListener('click',function(){
+      for(var i=1;i<=EXTRA_MAX;i++){
+        var inp=extraPhoneInput(i);
+        if(inp&&inp.disabled){setExtraLine(i,true);inp.focus();break;}
+      }
+      syncGroupUI();
+    });}
+  })();
+  document.getElementById('p-email').addEventListener('input',syncNext);
+  var vaEl=document.getElementById('video-addon');if(vaEl){vaEl.addEventListener('change',syncNext);}
+  var laEl=document.getElementById('letter-addon');if(laEl){laEl.addEventListener('change',syncNext);}
+  document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',syncNext);});
+  document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',function(){syncGroupUI();});});
+  document.getElementById('santa-form').addEventListener('submit',syncNext);
+  /* Share panel: a bonus revealed on submit. It never calls
+     preventDefault and is wrapped in try/catch, so the form still
+     submits to FormSubmit and redirects to the Stripe link exactly
+     as before even if anything here fails. */
+  document.getElementById('santa-form').addEventListener('submit',function(){
+    try{var sp=document.getElementById('share-panel');if(sp){sp.classList.add('show');}}catch(e){}
+  });
+  syncGroupUI();
+  var PKG_TIMES=[];
+  for(var ph=7;ph<=22;ph++){['00','30'].forEach(function(pm){if(ph===22&&pm==='30')return;var hr=((ph+11)%12)+1;var ap=ph<12?'AM':'PM';PKG_TIMES.push(hr+':'+pm+' '+ap);});}
+  function pkgRowDate(i){return document.getElementById('pkg-date-'+i);}
+  function pkgRowTime(i){return document.getElementById('pkg-time-'+i);}
+  function buildPkgRows(){
+    var wrap=document.getElementById('pkg-rows');
+    if(!wrap)return;
+    for(var i=1;i<=4;i++){
+      var div=document.createElement('div');
+      div.className='two';
+      var opts=PKG_TIMES.map(function(t){return '<option value="'+t+'"'+(t==='6:00 PM'?' selected':'')+'>'+t+'</option>';}).join('');
+      div.innerHTML='<div><label for="pkg-date-'+i+'">Call '+i+' date</label><input id="pkg-date-'+i+'" name="pkg_call_'+i+'_date" type="date" min="'+iso(new Date())+'" max="2026-12-24"/></div>'
+        +'<div><label for="pkg-time-'+i+'">Call '+i+' time</label><select id="pkg-time-'+i+'" name="pkg_call_'+i+'_time">'+opts+'</select></div>';
+      wrap.appendChild(div);
+    }
+  }
+  function refreshPkgDefaults(){
+    var base=document.getElementById('call-date').value;
+    var tm=document.getElementById('call-time').value;
+    if(!base)return;
+    for(var i=1;i<=4;i++){
+      var d=pkgRowDate(i);if(!d)continue;
+      if(d.value&&!d.dataset.auto)continue;
+      var dt=new Date(base+'T12:00:00');dt.setDate(dt.getDate()+7*(i-1));
+      var s=iso(dt);
+      if(s>'2026-12-24'){d.value='';d.dataset.auto='';continue;}
+      d.value=s;d.dataset.auto='1';
+      var t=pkgRowTime(i);if(t)t.value=tm;
+    }
+  }
+  function syncPkgSchedule(){
+    var fs=document.getElementById('pkg-schedule');
+    if(!fs)return;
+    var weekly=pkgValue().indexOf('surprise')!==-1;
+    fs.style.display=weekly?'':'none';
+    if(weekly)refreshPkgDefaults();
+  }
+  buildPkgRows();
+  document.querySelectorAll('input[name="package"]').forEach(function(r){r.addEventListener('change',syncPkgSchedule);});
+  var cdEl=document.getElementById('call-date');if(cdEl){cdEl.addEventListener('change',function(){if(pkgValue().indexOf('surprise')!==-1)refreshPkgDefaults();});}
+  var ctEl=document.getElementById('call-time');if(ctEl){ctEl.addEventListener('change',function(){if(pkgValue().indexOf('surprise')!==-1)refreshPkgDefaults();});}
+  var pkgWrap=document.getElementById('pkg-rows');
+  if(pkgWrap){pkgWrap.addEventListener('change',function(e){
+    var id=e.target&&e.target.id?e.target.id:'';
+    var m=id.match(/^pkg-(?:date|time)-(\d)$/);
+    if(m){var d=pkgRowDate(parseInt(m[1],10));if(d)d.dataset.auto='';}
+  });}
+  syncPkgSchedule();
+  var dateInput=document.getElementById('call-date');
+  var today=new Date();var max=new Date('2026-12-24T12:00:00');
+  function iso(d){return d.toISOString().slice(0,10);}
+  dateInput.min=iso(today);dateInput.max=iso(max);dateInput.value=iso(today);
+  /* Schedule defaults (2026-11-29): preselect the visitor time zone with
+     Intl, block past times when the chosen date is today in that zone, and
+     roll the default date to tomorrow when no slots remain today. */
+  var timeSel=document.getElementById('call-time');
+  var tzSel=document.getElementById('tz');
+  try{
+    var detectedZone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if(tzSel&&detectedZone){
+      for(var zi=0;zi<tzSel.options.length;zi++){
+        if(tzSel.options[zi].value===detectedZone){tzSel.selectedIndex=zi;break;}
+      }
+    }
+  }catch(e){}
+  function tzParts(tz,fields){
+    try{
+      var opts={timeZone:tz};for(var k in fields)opts[k]=fields[k];
+      var parts=new Intl.DateTimeFormat('en-US',opts).formatToParts(new Date());
+      var out={};
+      parts.forEach(function(p){out[p.type]=p.value;});
+      return out;
+    }catch(e){return null;}
+  }
+  function todayInTz(tz){
+    var p=tzParts(tz,{year:'numeric',month:'2-digit',day:'2-digit'});
+    if(!p)return iso(new Date());
+    return p.year+'-'+p.month+'-'+p.day;
+  }
+  function nowMinutesInTz(tz){
+    var p=tzParts(tz,{hour:'2-digit',minute:'2-digit',hour12:false});
+    if(!p){var n=new Date();return n.getHours()*60+n.getMinutes();}
+    return (parseInt(p.hour,10)%24)*60+parseInt(p.minute,10);
+  }
+  function timeToMinutes(t){
+    var m=/^(\d+):(\d+) (AM|PM)$/.exec(t);if(!m)return -1;
+    var h=parseInt(m[1],10)%12;if(m[3]==='PM')h+=12;
+    return h*60+parseInt(m[2],10);
+  }
+  function syncSchedule(){
+    if(!timeSel)return;
+    var tz=tzSel?tzSel.value:'America/Chicago';
+    var todayStr=todayInTz(tz);
+    dateInput.min=todayStr;
+    if(dateInput.value<todayStr)dateInput.value=todayStr;
+    var isToday=dateInput.value===todayStr;
+    var nowMin=nowMinutesInTz(tz);
+    var firstOk=null;
+    for(var i=0;i<timeSel.options.length;i++){
+      var o=timeSel.options[i];
+      var past=isToday&&timeToMinutes(o.value)<=nowMin;
+      o.disabled=past;
+      if(!past&&firstOk===null)firstOk=o.value;
+    }
+    if(isToday&&timeSel.selectedIndex>=0&&timeSel.options[timeSel.selectedIndex].disabled){
+      if(firstOk){timeSel.value=firstOk;}
+      else{
+        var dp=todayStr.split('-');
+        var next=new Date(Date.UTC(parseInt(dp[0],10),parseInt(dp[1],10)-1,parseInt(dp[2],10)+1));
+        dateInput.value=iso(next);
+        for(var j=0;j<timeSel.options.length;j++)timeSel.options[j].disabled=false;
+      }
+    }
+  }
+  dateInput.addEventListener('change',syncSchedule);
+  if(tzSel)tzSel.addEventListener('change',syncSchedule);
+  syncSchedule();
+})();
+</script>
+
+<script>
+(function(){
+  var player = new Audio(); var current = null;
+  function reset(){ document.querySelectorAll('.hear-btn').forEach(function(b){ b.textContent = b.dataset.label; }); }
+  document.querySelectorAll('.hear-btn').forEach(function(btn){
+    btn.dataset.label = btn.textContent;
+    btn.addEventListener('click', function(){
+      if(current === btn && !player.paused){ player.pause(); player.currentTime = 0; current = null; reset(); return; }
+      player.src = btn.dataset.audio; player.play(); current = btn; reset(); btn.textContent = '⏸ Stop';
+    });
+  });
+  player.addEventListener('ended', function(){ current = null; reset(); });
+})();
+</script>
+
+<script>
+(function(){
+  var btns = document.querySelectorAll('.mode-btn');
+  var bar = document.querySelector('.mode-bar');
+  var hero = document.querySelector('section.hero');
+  var adultsGrid = document.querySelector('section.adults-only .grid');
+  function placeBar(mode){
+    if(!bar) return;
+    if(mode === 'adults'){
+      if(adultsGrid && adultsGrid.parentNode) adultsGrid.parentNode.insertBefore(bar, adultsGrid);
+    } else if(hero && hero.parentNode){
+      hero.parentNode.insertBefore(bar, hero.nextSibling);
+    }
+  }
+  /* Grown-ups view reorder (owner, 2026-12-02): in adults mode the sample
+     call block sits below the grown-ups section, so the adult characters
+     come first. Kids mode keeps the sample block in its original spot,
+     right under the price strip. Same move-the-node pattern as placeBar. */
+  var sampleZone = document.querySelector('section.sample-zone');
+  var bookSection = document.getElementById('book');
+  var priceStrip = document.querySelector('.price-strip');
+  function placeSample(mode){
+    if(!sampleZone || !sampleZone.parentNode) return;
+    if(mode === 'adults'){
+      if(bookSection && bookSection.parentNode) bookSection.parentNode.insertBefore(sampleZone, bookSection);
+    } else {
+      if(priceStrip && priceStrip.parentNode) priceStrip.parentNode.insertBefore(sampleZone, priceStrip.nextSibling);
+    }
+  }
+  var sampleBody = document.getElementById('sample-body');
+  var sampleBodyKids = sampleBody ? sampleBody.textContent : '';
+  function setText(id, text){ var el = document.getElementById(id); if(el) el.textContent = text; }
+  function syncForm(mode){
+    var adult = mode === 'adults';
+    setText('buyer-legend', adult ? '3. About you (the buyer)' : '4. About you (the parent)');
+    setText('phone-label', adult ? "Adult's phone number" : 'Your phone number');
+    setText('phone-hint', adult ? 'The character calls this number. The recording is emailed to you, the buyer, at the email above.' : 'The character calls this number. Please be with your child when it rings.');
+    setText('recipient-legend', adult ? '4. About the adult receiving the call' : '5. About your child');
+    setText('schedule-legend', adult ? '5. When should they call?' : '6. When should they call?');
+    setText('recipient-name-label', adult ? "Adult's name" : "Child's first name");
+    var nameInput = document.getElementById('c-name');
+    if(nameInput) nameInput.name = adult ? 'adult_name' : 'child_name';
+    var ageWrap = document.getElementById('recipient-age-wrap');
+    if(ageWrap) ageWrap.style.display = adult ? 'none' : '';
+    var ageInput = document.getElementById('c-age');
+    if(ageInput) ageInput.disabled = adult;
+    setText('wishes-label', adult ? 'What should the character know about them? (optional)' : 'What do they want for Christmas? (optional)');
+    var wish = document.getElementById('c-wish');
+    if(wish) wish.placeholder = adult ? 'Optional, but it makes the roast: a promotion, a fantasy football disaster, an embarrassing story, a long-running joke...' : 'Optional, but it makes the call: a bike, a puppy coloring book, a telescope...';
+    setText('recipient-hint', adult ? "This becomes the character's material for the call." : 'This is the magic part. The character will mention it like they have been watching all year.');
+    setText('consent-title', adult ? 'I confirm the recipient is an adult and has agreed to this call' : "I am this child's parent or guardian");
+    setText('consent-text', adult ? 'They are 18 or older and have agreed to receive an AI-powered call and to its recording being shared with me. All extra recipients must also consent.' : 'I will be with my child for the AI-powered call. I consent to recording and understand the recording will be emailed to me. All extra recipients must also consent.');
+    var videoFs = document.getElementById('video-fieldset');
+    if(videoFs) videoFs.style.display = adult ? 'none' : '';
+    var va = document.getElementById('video-addon');
+    if(va){
+      if(adult && va.checked){ va.checked = false; va.dispatchEvent(new Event('change', {bubbles:true})); }
+      va.disabled = adult;
+    }
+    var weeklyHint = document.getElementById('weekly-hint');
+    if(weeklyHint) weeklyHint.style.display = adult ? 'none' : '';
+    setText('proud-label', adult ? 'What should Santa say? (the message the character delivers for you)' : 'One thing they did well this year, or a fun detail');
+    var proud = document.getElementById('c-proud');
+    if(proud) proud.placeholder = adult ? "Write it in your words: the thing they need to hear, the thank-you, the office secret, the dirt for the roast..." : 'Learned to ride without training wheels, helps her little brother, loves dinosaurs, has a dog named Biscuit...';
+    var weekly = document.getElementById('weekly-package-choice');
+    var weeklyRadio = weekly ? weekly.querySelector('input[name="package"]') : null;
+    if(weekly) weekly.style.display = adult ? 'none' : '';
+    if(weeklyRadio){
+      weeklyRadio.disabled = adult;
+      if(adult && weeklyRadio.checked){
+        var single = document.querySelector('input[name="package"][value="One live call - $5"]');
+        if(single){ single.checked = true; single.dispatchEvent(new Event('change', {bubbles:true})); }
+      }
+    }
+    /* Sample call box (owner, 2026-12-02): grown-ups mode gets adult
+       wording with no mention of children, and the sample dropdown lists
+       the adult characters. Kids mode restores the original sample copy
+       and the kids character list, word for word. */
+    if(sampleBody){
+      sampleBody.textContent = adult ? 'Not sure yet? Pick a character, put in your number, and they will call you in the next few minutes with a short free sample call, live and in character. No card and no booking. Just hear exactly what your coworker, your brother, or your Secret Santa target would hear when the phone rings and it is really them, calling by name.' : sampleBodyKids;
+    }
+    var sampleSel = document.querySelector('select[name="sample_character"]');
+    if(sampleSel){
+      var sampleOpts = adult ? [['Fed-Up Santa','Fed-Up Santa'],['The Grinch','The Grinch'],['Drunk Santa','Drunk Santa'],['New York Santa','New York Santa'],['Trump Santa','Trump Santa']] : [['Santa Claus','Santa Claus'],['Jingle the Elf','Jingle the Elf'],['Pip the Junior Helper Elf','Pip the Elf'],['Rudolph','Rudolph'],['Frosty the Snowman','Frosty the Snowman'],['The Reindeer Gang','The Reindeer Gang']];
+      var sampleCur = sampleSel.value;
+      sampleSel.innerHTML = '';
+      sampleOpts.forEach(function(o){
+        var opt = document.createElement('option');
+        opt.value = o[0];
+        opt.textContent = o[1];
+        sampleSel.appendChild(opt);
+      });
+      var sampleHas = false;
+      for(var si = 0; si < sampleSel.options.length; si++){ if(sampleSel.options[si].value === sampleCur){ sampleHas = true; break; } }
+      sampleSel.value = sampleHas ? sampleCur : sampleOpts[0][0];
+    }
+  }
+  function setMode(mode){
+    document.body.setAttribute('data-mode', mode);
+    placeBar(mode);
+    placeSample(mode);
+    syncForm(mode);
+    btns.forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-set-mode') === mode); });
+    var fed = document.querySelector('input[name="character"][value="Fed-Up Santa"]');
+    if(mode === 'adults' && fed && !fed.checked){ fed.checked = true; fed.dispatchEvent(new Event('change', {bubbles:true})); }
+    var grinch = document.querySelector('input[name="character"][value="The Grinch"]');
+    var drunk = document.querySelector('input[name="character"][value="Drunk Santa"]');
+    var newyork = document.querySelector('input[name="character"][value="New York Santa"]');
+    var trump = document.querySelector('input[name="character"][value="Trump Santa"]');
+    if(mode === 'kids' && ((fed && fed.checked) || (grinch && grinch.checked) || (drunk && drunk.checked) || (newyork && newyork.checked) || (trump && trump.checked))){
+      var santa = document.querySelector('input[name="character"][value="Santa Claus"]');
+      if(santa){ santa.checked = true; santa.dispatchEvent(new Event('change', {bubbles:true})); }
+    }
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ setMode(b.getAttribute('data-set-mode')); }); });
+  var initialMode = document.body.getAttribute('data-mode') || 'kids';
+  placeBar(initialMode);
+  placeSample(initialMode);
+  syncForm(initialMode);
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('share-btn');
+  var menu=document.getElementById('share-menu');
+  var copy=document.getElementById('copy-share-link');
+  var status=document.getElementById('share-status');
+  if(!btn||!menu)return;
+  var pageUrl='https://www.ringceptionai.com/santa.html';
+  var shareData={title:'Santa Hotline | Ringception AI',text:'Book a live call from Santa and friends at the Santa Hotline',url:pageUrl};
+  function close(){menu.hidden=true;btn.setAttribute('aria-expanded','false');}
+  function open(){menu.hidden=false;btn.setAttribute('aria-expanded','true');}
+  btn.addEventListener('click',function(event){
+    event.stopPropagation();
+    if(navigator.share){navigator.share(shareData).catch(function(){});return;}
+    if(menu.hidden){open();}else{close();}
+  });
+  menu.addEventListener('click',function(event){event.stopPropagation();});
+  document.addEventListener('click',function(){if(!menu.hidden)close();});
+  document.addEventListener('keydown',function(event){if(event.key==='Escape')close();});
+  if(copy){copy.addEventListener('click',function(){
+    function done(){status.textContent='Link copied.';}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(pageUrl).then(done).catch(function(){status.textContent=pageUrl;});}
+    else{status.textContent=pageUrl;}
+  });}
+})();
+</script>
+
+<div class="sticky-book hide" id="sticky-book"><span class="kids-only">A Christmas memory · $5</span><span class="adults-only">Adult comedy call · $5</span><a class="btn" href="#book">Book now</a></div>
+<script>
+(function(){
+  var bar=document.getElementById('sticky-book');
+  var target=document.getElementById('book');
+  if(!bar)return;
+  bar.classList.remove('hide');
+  if(!target||!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){bar.classList.toggle('hide',en.isIntersecting);});
+  },{threshold:0.05});
+  io.observe(target);
+})();
+</script>
+<script>
+/* Promo countdown (2026-11-29): one timer, two targets. Through Dec 7,
+   2026, 11:59 PM CT it counts down the free video window. After that it
+   rolls over and counts down to the Dec 24, 2026, 11:59 PM CT booking
+   close, paired with the plain booking-closes line, and the free video
+   note in the form goes away. After Dec 24 the timer hides itself. */
+(function(){
+  var line=document.getElementById('promo-line');
+  var cd=document.getElementById('promo-countdown');
+  var dl=document.getElementById('offer-deadline');
+  var vn=document.getElementById('video-free-note');
+  var vpl=document.getElementById('video-price-label');
+  if(!cd)return;
+  var PROMO_END=new Date('2026-12-07T23:59:59-06:00').getTime();
+  var SEASON_END=new Date('2026-12-24T23:59:59-06:00').getTime();
+  function pad(n){return (n<10?'0':'')+n;}
+  function render(){
+    var now=Date.now();
+    var target;
+    if(now<=PROMO_END){
+      if(vpl)vpl.textContent='Personalized video message: FREE through Dec 7 (a $7 value)';
+      target=PROMO_END;
+    }else{
+      if(vpl)vpl.textContent='Personalized video message: add $7';
+      if(line)line.innerHTML='<strong>Booking closes December 24 at 11:59 PM Central.</strong>';
       if(dl)dl.style.display='none';
       if(vn)vn.style.display='none';
       if(now>SEASON_END){cd.style.display='none';return;}
