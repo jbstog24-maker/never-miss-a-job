@@ -434,6 +434,62 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
 <legend>2. Pick your package</legend>
 <label class="choice selected"><input type="radio" name="package" value="One live call - $5" checked/><span><strong>One live call: $5</strong><span>One scheduled call, up to 3 minutes, recording emailed after.</span></span></label>
 <label class="choice" id="weekly-package-choice"><input type="radio" name="package" value="Weekly surprise calls until Christmas Eve - $12"/><span><strong>Christmas countdown calls: $12</strong><span>Choose up to four call dates before Christmas Eve. A surprise North Pole character calls on each selected date. Recordings included; one payment, no subscription.</span></span></label>
+<label class="choice" id="magic-package-choice"><input type="radio" name="package" value="Christmas Magic bundle - $9.99"/><span><strong>Christmas Magic: $9.99</strong><span>Bundle and save: one live call plus the personalized video message, together for $9.99 (they are $12 bought separately). The video is included, so the video add-on below is already covered.</span></span></label>
+<label class="choice" id="ultimate-package-choice"><input type="radio" name="package" value="Ultimate North Pole Experience bundle - $14.99"/><span><strong>Ultimate North Pole Experience: $14.99</strong><span>The whole works: one live call, the personalized video, a Letter from Santa PDF, plus a second bonus call from another character you pick below. Video and letter are included, so the add-ons below are already covered.</span></span></label>
+<input type="hidden" name="bundle" id="bundle-field" value=""/>
+</fieldset>
+
+<fieldset id="bonus-fieldset" style="display:none">
+<legend>Your Ultimate bonus call</legend>
+<p class="hint">Your Ultimate bundle includes a second call from a different character. Pick who makes it and when. Leave the date blank and we will schedule it two hours after your main call.</p>
+<label for="bonus-character">Bonus character</label>
+<select id="bonus-character" name="bonus_character">
+<option value="">Pick a bonus character</option>
+<option value="Santa Claus">Santa Claus</option>
+<option value="Jingle the Elf">Jingle the Elf</option>
+<option value="Pip the Junior Helper Elf">Pip the Junior Helper Elf</option>
+<option value="Rudolph">Rudolph</option>
+<option value="Frosty the Snowman">Frosty the Snowman</option>
+<option value="The Reindeer Gang">The Reindeer Gang</option>
+</select>
+<div class="two">
+<div><label for="bonus-date">Bonus call date</label>
+<input id="bonus-date" name="bonus_call_date" type="date" min="2026-12-12" max="2026-12-24"/></div>
+<div><label for="bonus-time">Bonus call time</label>
+<select id="bonus-time" name="bonus_call_time">
+<option value="7:00 AM">7:00 AM</option>
+<option value="7:30 AM">7:30 AM</option>
+<option value="8:00 AM">8:00 AM</option>
+<option value="8:30 AM">8:30 AM</option>
+<option value="9:00 AM">9:00 AM</option>
+<option value="9:30 AM">9:30 AM</option>
+<option value="10:00 AM">10:00 AM</option>
+<option value="10:30 AM">10:30 AM</option>
+<option value="11:00 AM">11:00 AM</option>
+<option value="11:30 AM">11:30 AM</option>
+<option value="12:00 PM">12:00 PM</option>
+<option value="12:30 PM">12:30 PM</option>
+<option value="1:00 PM">1:00 PM</option>
+<option value="1:30 PM">1:30 PM</option>
+<option value="2:00 PM">2:00 PM</option>
+<option value="2:30 PM">2:30 PM</option>
+<option value="3:00 PM">3:00 PM</option>
+<option value="3:30 PM">3:30 PM</option>
+<option value="4:00 PM">4:00 PM</option>
+<option value="4:30 PM">4:30 PM</option>
+<option value="5:00 PM">5:00 PM</option>
+<option value="5:30 PM">5:30 PM</option>
+<option value="6:00 PM" selected>6:00 PM</option>
+<option value="6:30 PM">6:30 PM</option>
+<option value="7:00 PM">7:00 PM</option>
+<option value="7:30 PM">7:30 PM</option>
+<option value="8:00 PM">8:00 PM</option>
+<option value="8:30 PM">8:30 PM</option>
+<option value="9:00 PM">9:00 PM</option>
+<option value="9:30 PM">9:30 PM</option>
+<option value="10:00 PM">10:00 PM</option>
+</select></div>
+</div>
 </fieldset>
 
 <fieldset id="pkg-schedule" style="display:none">
@@ -622,9 +678,40 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
     }
     return Math.min(n,EXTRA_MAX);
   }
+  var BUNDLE_LINKS={magic:'https://buy.stripe.com/6oUaEXe9M2oQfJ67Nu6c01x',ultimate:'https://buy.stripe.com/14A4gzaXAaVm2Wk4Bi6c01y'};
   function syncNext(){
     var pkg=pkgValue();
     var email=document.getElementById('p-email').value.trim();
+    /* Santa bundles (2026-12-12): Christmas Magic ($9.99, call plus
+       video) and Ultimate North Pole Experience ($14.99, call plus
+       video plus letter plus one bonus character call) are flat
+       one-time payment links, so the displayed total is the link
+       price exactly and no add-on or group extra may ride along:
+       the add-on fieldsets are hidden and cleared while a bundle is
+       selected, and the hidden bundle field tells the worker which
+       bundle was bought (its payment matching stamps the rest). */
+    var isMagic=pkg.indexOf('Magic')!==-1,isUlt=pkg.indexOf('Ultimate')!==-1;
+    var bundleField=document.getElementById('bundle-field');
+    if(bundleField){bundleField.value=isUlt?'Ultimate North Pole Experience':(isMagic?'Christmas Magic':'');}
+    var bonusFs=document.getElementById('bonus-fieldset');
+    if(bonusFs){bonusFs.style.display=isUlt?'':'none';}
+    ['video-fieldset','letter-fieldset','group-fieldset'].forEach(function(id){
+      var fs=document.getElementById(id);if(fs){fs.style.display=(isMagic||isUlt)?'none':'';}
+    });
+    if(isMagic||isUlt){
+      var va0=document.getElementById('video-addon');if(va0)va0.checked=false;
+      var la0=document.getElementById('letter-addon');if(la0)la0.checked=false;
+      for(var xi=1;xi<=EXTRA_MAX;xi++){var xp=extraPhoneInput(xi);if(xp&&xp.value){xp.value='';}var xn=document.getElementById('extra-name-'+xi);if(xn)xn.value='';setExtraLine(xi,false);}
+      syncGroupSummary();
+      var burl=isUlt?BUNDLE_LINKS.ultimate:BUNDLE_LINKS.magic;
+      if(email){burl+='?prefilled_email='+encodeURIComponent(email);}
+      document.getElementById('fs-next').value=burl;
+      var btotal=isUlt?14.99:9.99;
+      var bBtn=document.getElementById('santa-submit');
+      if(bBtn){bBtn.textContent='Continue to secure payment — $'+btotal.toFixed(2);}
+      try{ localStorage.setItem('santaBookingTotal',String(btotal)); localStorage.setItem('santaBookingTotalAt',String(Date.now())); }catch(e){}
+      return;
+    }
     var va=document.getElementById('video-addon');var video=va?va.checked:false;
     /* Free video window: through Dec 7, 2026, 11:59 PM CT, a chosen video
        add-on is free, so the buyer goes to the matching non-video Stripe
@@ -1196,6 +1283,19 @@ src="https://www.facebook.com/tr?id=2228960424694784&ev=PageView&noscript=1"
   if(document.body.dataset.mode==='adults'){document.getElementById('booking-title').textContent='Personalize your holiday roast';}
   show(0,false);
   document.querySelectorAll('.hear-btn').forEach(function(b){b.addEventListener('click',function(){track('santa_audio_preview',{audience:document.body.dataset.mode});});});
+})();
+</script>
+<script>
+/* Santa bundles (2026-12-12): the stage script above only moves the
+   fieldsets it knows about, so place the Ultimate bonus-call fieldset
+   into the Schedule step panel, next to the package schedule it
+   belongs with. Its visibility is toggled by syncNext. */
+(function(){
+  var bonus=document.getElementById('bonus-fieldset');
+  var steps=document.querySelectorAll('.booking-step');
+  if(bonus&&steps.length>1){steps[1].appendChild(bonus);}
+  var bd=document.getElementById('bonus-date');
+  if(bd){var t=new Date();bd.min=t.toISOString().slice(0,10);bd.max='2026-12-24';}
 })();
 </script>
 </body>
