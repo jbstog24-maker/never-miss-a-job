@@ -201,7 +201,6 @@ gtag('config', 'G-Y4YW8589B1');
 <label class="card opt-card pack-card"><div class="opt-row"><input name="pack" type="radio" value="100"/><div class="opt-text"><h3 style="margin:0">Paquete de $100</h3><p>Aproximadamente 585 minutos de llamadas.</p></div></div></label>
 </div>
 </fieldset>
-<article class="card opt-card"><div class="opt-text"><div class="plan-head"><h3>¿Tienes un vale de Groupon?</h3><div class="plan-price">Prepagados<small>meses de servicio</small></div></div><p>Tu servicio mensual ya está pagado por tu vale. Completa el único formulario de abajo e ingresa tu código de vale en la sección de Groupon. No se te enviará al pago regular y no se te cobrará de nuevo el servicio mensual. Verificamos cada código y después te configuramos. La tarifa única de activación y cualquier crédito de llamada se manejan contigo en la configuración.</p></div></article>
 <div class="summary" id="picker-summary">
 <h3>Tu resumen</h3>
 <div class="sum-row"><span>A pagar hoy (configuración, con tu primer mes incluido, más cualquier paquete de crédito inicial)</span><span class="amt" id="sum-today">$49</span></div>
@@ -313,18 +312,9 @@ gtag('config', 'G-Y4YW8589B1');
 </div>
 <p class="hint">¿No estás seguro? Riley es la voz de nuestra línea de demostración en vivo. Llama al (214) 785-3805 y escucha una conversación completa antes de decidir.</p>
 </fieldset>
-<fieldset>
-<legend>Vale de Groupon (opcional)</legend>
-<p class="hint">¿Compraste Ringception en Groupon? Ingresa tu código de vale aquí y elige la opción que compraste. Tus meses de servicio prepagados vienen del vale, así que hoy te saltas el pago regular.</p>
-<div class="two">
-<div><label for="s-voucher">Código del vale de Groupon</label><input id="s-voucher" name="groupon_voucher_code" placeholder="El código de tu vale de Groupon" type="text"/></div>
-<div><label for="s-voucher-plan">Opción de vale comprada</label><select id="s-voucher-plan" name="groupon_voucher_plan"><option value="">Elige una</option><option value="3 months">3 meses</option><option value="6 months">6 meses</option><option value="12 months">12 meses</option></select></div>
-</div>
-</fieldset>
 <button class="btn dark" id="signup-submit" type="submit">Enviar mis datos y continuar al pago seguro</button>
 <div class="form-error" id="signup-error" role="alert"><strong>Algo salió mal al enviar tu solicitud.</strong> No se perdió nada: tus respuestas siguen en el formulario. Inténtalo de nuevo y, si sigue fallando, llámanos al (214) 785-3805 y nosotros nos encargamos desde ahí.</div>
 <div class="form-duplicate" id="signup-duplicate" role="alert"><strong>Ese correo ya está registrado.</strong> Ya tienes una cuenta de Ringception con nosotros, así que no necesitas registrarte ni pagar de nuevo. <a href="https://portal.ringceptionai.com/account">Inicia sesión en tu cuenta</a>: esa página te envía un enlace de inicio de sesión de un solo toque por correo. Si querías usar un correo diferente, cambia el correo de arriba y envía el formulario de nuevo.</div>
-<div class="form-duplicate" id="signup-voucher" role="alert"><strong>Vale recibido.</strong> Tenemos tus datos y tu código de vale de Groupon. Verificamos cada código antes de la activación y después te enviamos un correo para terminar la configuración: tus meses prepagados vienen del vale, y la tarifa única de activación y cualquier crédito de llamada se manejan contigo en la configuración. No hay nada más que pagar hoy.</div>
 <p class="fineprint">La configuración cuesta $49, a pagar al registrarte, e incluye tu primer mes; después $39/mes en promoción (regular $49/mes), asegurada mientras permanezcas suscrito. Tu número está incluido.</p>
 <p class="fineprint">Pago seguro con Stripe. Sin contrato a largo plazo. Cancela cuando quieras.</p>
 </form>
@@ -541,16 +531,6 @@ gtag('config', 'G-Y4YW8589B1');
     data.numbers_requested = String(window.__selectedNumbers || 1);
     if (data.website && !/^[a-z][a-z0-9+.-]*:\/\//i.test(data.website)) { data.website = 'https://' + data.website.replace(/^\/+/, ''); }
     var onSuccess = function(){
-      var voucher = (data.groupon_voucher_code || '').trim();
-      if (voucher) {
-        // Groupon buyers prepaid their service months with the voucher:
-        // never send them to the regular Stripe checkout. Their intake
-        // record carries the code for verification before activation.
-        button.textContent = 'Vale recibido';
-        var vBox = document.getElementById('signup-voucher');
-        if (vBox) { vBox.classList.add('show'); vBox.scrollIntoView({block:'center'}); }
-        return;
-      }
       button.textContent = 'Datos enviados. Llevándote al pago seguro...';
       var link = window.__selectedCheckoutLink || BASE_LINK;
       var email = (data.email || '').trim();
