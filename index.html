@@ -247,6 +247,14 @@ img,video,svg{max-width:100%}
 .hero .hero-visual{width:100%;max-width:660px}
 }
 @media(max-width:480px){.hero .btn-row a{width:100%;box-sizing:border-box}.demo .demo-number{font-size:clamp(1.45rem,7vw,2rem)}}
+/* Business artwork supports the offer; preserve the Personal hero. */
+body:not([data-audience="personal"]) .hero .hero-visual{max-width:min(100%,440px)}
+.hero .hero-picture[data-audience-view="business"]{aspect-ratio:5/3}
+.hero .hero-picture[data-audience-view="business"] img{object-position:50% 42%}
+.hero .hero-picture[data-audience-view="business"] a:focus-visible{outline-offset:-5px}
+@media(min-width:931px){
+body:not([data-audience="personal"]) .hero .hero-visual{max-width:min(100%,420px);align-self:start;margin-block:clamp(26px,2.5vw,38px) 0}
+}
 </style></head>
 <body>
 <header class="site-header"><div class="wrap"><a aria-label="Ringception AI home" class="brand" href="#top"><img alt="Ringception AI" class="brand-logo-img" height="56" src="logo.png" width="56"/><span>Ringception <span>AI</span></span></a><nav aria-label="Main navigation"><a class="nav-lang" href="es/index.html">Español</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="/santa">Santa Calls</a><span class="nav-more"><button class="nav-more-btn" type="button" aria-haspopup="true">More <span aria-hidden="true">▾</span></button><span class="nav-drop"><a href="blog.html">Blog</a><a class="nav-demo" href="#demo">Hear the demo ↗</a><a class="nav-portal" href="https://portal.ringceptionai.com">Portal</a><a class="nav-login" href="https://portal.ringceptionai.com">Log in</a></span></span><a class="nav-signup" href="/signup?for=business">Sign up</a></nav><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span><span></span></button></div><div class="mobile-menu" id="mobile-menu" hidden><nav aria-label="Mobile navigation"><a class="mobile-menu-signup" href="/signup?for=business">Get started</a><a class="mobile-menu-portal" href="https://portal.ringceptionai.com">Portal</a><a href="how-it-works.html">How it works</a><a href="features.html">Features</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="/santa">Santa Calls</a><a href="blog.html">Blog</a><a class="mobile-menu-demo" href="#demo">Hear the demo</a><a href="https://portal.ringceptionai.com">Log in</a></nav></div></header>
