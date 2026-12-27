@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Local encoder</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px; }
+  input, textarea { width: 100%; box-sizing: border-box; font-size: 16px; padding: 10px; margin: 8px 0; }
+  button { font-size: 16px; padding: 10px 18px; margin: 8px 8px 8px 0; }
+</style>
+</head>
+<body>
+<h1>Local encoder</h1>
+<p>Runs entirely in this browser. Nothing typed here is sent anywhere.</p>
+<label for="in">Key SID, a colon, then the key secret:</label>
+<input id="in" type="text" autocomplete="off" autocapitalize="none" spellcheck="false">
+<button id="go" type="button">Encode</button>
+<label for="out">Combined value:</label>
+<textarea id="out" rows="4" readonly></textarea>
+<button id="copy" type="button">Copy combined value</button>
+<script>
+  document.getElementById('go').addEventListener('click', function () {
+    var v = document.getElementById('in').value.trim();
+    document.getElementById('out').value = 'Basic ' + btoa(v);
+  });
+  document.getElementById('copy').addEventListener('click', function () {
+    var out = document.getElementById('out');
+    out.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.value);
+    } else {
+      document.execCommand('copy');
+    }
+  });
+</script>
+</body>
+</html>
